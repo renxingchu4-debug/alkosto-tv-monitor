@@ -355,30 +355,6 @@
         "refurbished": true
       },
       {
-        "sku": "98887549912221",
-        "name": "TV reacondicionado PANASONIC 65\" Pulgadas 164 cm 65W80CPN 4K-UHD QLED Smart TV  Google con IA",
-        "brand": "LG",
-        "size_in": null,
-        "tech": "QLED",
-        "resolution": "4K-UHD",
-        "hz": 120,
-        "tier": "Media Alta",
-        "os": "Google TV",
-        "price": 1899990.0,
-        "list_price": 4999900.0,
-        "in_stock": true,
-        "stock_level": 1,
-        "url": "https://www.alkosto.com/tv-reacondicionado-panasonic-65-pulgadas-164-cm-65w80cpn/p/98887549912221",
-        "image": "https://cdn.dam.alkosto.com/products/98887549912221/98887549912221-001.webp/tv-reacondicionado-panasonic-65-pulgadas-164-cm-65w80cpn-4k-uhd-qled-smart-tv-google-con-ia?w=310",
-        "created_date": "2026-12-18",
-        "created_ts": 1797651465,
-        "reviews": 0,
-        "rating": 0.0,
-        "heat_score": null,
-        "updated": "",
-        "refurbished": true
-      },
-      {
         "sku": "98806099056469",
         "name": "TV reacondicionado SAMSUNG 48\" Pulgadas 121,92 cm 48S90H 4K-UHD OLED Smart TV con IA",
         "brand": "SAMSUNG",
@@ -522,6 +498,30 @@
         "rating": 4.7765,
         "heat_score": 5124510440000.0,
         "updated": "2026-12-24T12:07:28.697719660",
+        "refurbished": false
+      },
+      {
+        "sku": "8806096729786",
+        "name": "TV LG 55\" Pulgadas 139 Cm 55QNED80BSG 4K-UHD QNED Mini LED Smart TV WebOS con IA",
+        "brand": "LG",
+        "size_in": 55,
+        "tech": "Mini LED",
+        "resolution": "4K-UHD",
+        "hz": null,
+        "tier": "Media",
+        "os": "Web OS",
+        "price": 1999900.0,
+        "list_price": 3799900.0,
+        "in_stock": true,
+        "stock_level": 53,
+        "url": "https://www.alkosto.com/tv-lg-55-pulgadas-139-cm-55qned80bsg-4k-uhd-qned-mini-led/p/8806096729786",
+        "image": "https://cdn.dam.alkosto.com/products/8806096729786/8806096729786-001.webp/tv-lg-55-pulgadas-139-cm-55qned80bsg-4k-uhd-qned-mini-led-smart-tv-webos-con-ia?w=310",
+        "created_date": "2026-05-07",
+        "created_ts": 1778134326,
+        "reviews": 41,
+        "rating": 4.9024,
+        "heat_score": 3833763610000.0,
+        "updated": "2026-12-24T12:24:53.466541350",
         "refurbished": false
       },
       {
@@ -744,11 +744,11 @@
     "restocks": [],
     "summary": {
       "price_changes": 25,
-      "additions": 6,
-      "removals": 13,
+      "additions": 5,
+      "removals": 14,
       "restocks": 0,
       "prev_count": 212,
-      "curr_count": 205
+      "curr_count": 203
     }
   },
   "has_changes": true,
@@ -768,11 +768,11 @@
       "dropped_brands": [],
       "new_creatives": [
         {
-          "ad_id": "1104168415",
-          "creative": "Compra f&aacute;cil desde cualquier lugar y recoge en tienda, fecha y hora que desees",
+          "ad_id": "1104168391",
+          "creative": "En Alkosto cada compra que realizas en tienda e internet, te permite participar en nuestro plan de fidelidad por un bono de la mitad de tu compra. Esta es nuestra forma de agradecer tu preferencia y lealtad.",
           "brand": "",
           "landing": "",
-          "image": "https://s.zkcdn.net/Advertisers/35718eba019a46efa3d783d98b95e464.gif"
+          "image": "https://s.zkcdn.net/Advertisers/9b584b0baf214ba29d795495d7c58ac4.gif"
         }
       ],
       "dropped_creatives": [
