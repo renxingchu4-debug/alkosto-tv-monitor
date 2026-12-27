@@ -1,0 +1,58 @@
+name: Alkosto TV daily monitor
+
+on:
+  schedule:
+    # 13:00 UTC = 09:00 Colombia (UTC-5) / 08:00 in GMT-4
+    - cron: '0 13 * * *'
+  workflow_dispatch:  # allow manual run from GitHub Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alkosto-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Chrome (for Kevel ad-slot rendering)
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
+      - name: Run daily fetch + snapshot + diff
+        run: |
+          export CHROME_BIN="${CHROME_PATH:-$(command -v google-chrome || command -v chromium)}"
+          echo "Using Chrome: $CHROME_BIN"
+          python monitor.py run > daily_result.json
+          cat daily_result.json
+
+      - name: Build bilingual dashboards
+        run: |
+          python dashboard.py
+          mkdir -p docs
+          cp dashboard.html docs/index.html
+          cp dashboard.html docs/dashboard.html
+          cp dashboard_es.html docs/dashboard_es.html
+
+      - name: Commit updated snapshots and dashboards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add snapshots/ ads/ docs/ daily_result.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: daily TV monitor $(date -u +%Y-%m-%d)"
+            git push
+          fi
