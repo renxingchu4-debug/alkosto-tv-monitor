@@ -1,0 +1,612 @@
+#!/usr/bin/env python3
+"""
+Build self-contained bilingual (zh / es) HTML intelligence dashboards for Alkosto TV.
+
+Top section (daily, brand-agnostic):
+  - today's price changes (which brand's which products changed price)
+  - today's new launches / delistings
+Per-brand sections:
+  - the brand's full SKU table (incl. refresh rate Hz)
+  - size-share pie chart + display-tech-share pie chart (after the table)
+Plus ad-slot monitor and search/filter/sort.
+
+Outputs:
+  dashboard.html     (Chinese)
+  dashboard_es.html  (Spanish)
+"""
+
+import collections
+import json
+import os
+from datetime import datetime, timedelta
+
+import monitor as M
+import ads as A
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_ZH = os.path.join(BASE_DIR, "dashboard.html")
+OUT_ES = os.path.join(BASE_DIR, "dashboard_es.html")
+NEW_DAYS = 45
+
+I18N = {
+    "zh": {
+        "title": "Alkosto TV 竞品情报仪表盘",
+        "subtitle": "按天汇总变动 · 按品牌看尺寸与技术结构 · 数据日期 __DATE__",
+        "snapinfo": "已积累 __N__ 份商品快照 · __M__ 份广告快照",
+        "sec_daily": "今日动态汇总（__DATE__ · 全品牌）",
+        "vs": "对比 __PREV__",
+        "price_changes": "价格变动",
+        "listing": "上新 / 下架",
+        "note_base": "今天是<b>基线日</b>（已建立 __N__ 款 TV 的完整档案）。「价格变动 / 上新下架 / 上次价格」将在明天第二次抓取后自动填充；各品牌占比与 SKU 清单现已可见。",
+        "note_diff": "价格涨跌基于 <b>__PREV__</b> → <b>__DATE__</b> 的快照对比；上架日期取自商品建档时间。",
+        "sec_brands": "按品牌浏览（SKU 清单 + 尺寸 / 显示技术占比）",
+        "search_ph": "搜索型号 / SKU / 显示技术 / 尺寸…",
+        "all_tech": "全部显示技术",
+        "all_size": "全部尺寸",
+        "only_new": "只看新品",
+        "only_change": "只看价格变动",
+        "rowcount": "显示 __A__ / __B__ 款",
+        "th_product": "商品 / SKU",
+        "th_size": "尺寸",
+        "th_tech": "显示技术",
+        "th_res": "分辨率",
+        "th_hz": "刷新率",
+        "th_price": "现价",
+        "th_prev": "上次价格",
+        "th_delta": "涨跌",
+        "th_created": "上架日期",
+        "brand_meta": "共 __N__ 款 SKU · 当前显示 __M__ 款",
+        "pie_size": "尺寸占比",
+        "pie_tech": "显示技术占比",
+        "unspecified": "未标注",
+        "badge_new": "新品",
+        "badge_refurb": "翻新",
+        "badge_add": "上新",
+        "badge_rem": "下架",
+        "orig_price": "原价",
+        "base": "基线",
+        "empty_price": "今日无价格变动",
+        "empty_listing": "今日无上新或下架",
+        "empty_rows": "没有符合条件的商品",
+        "empty_pie": "无数据",
+        "cnt_price": "__N__ 款",
+        "cnt_listing": "上新 __A__ · 下架 __R__",
+        "sec_ads": "广告位监控（Kevel Sponsored）",
+        "ads_title": "当前广告位 · 品牌投放",
+        "ads_hint": "广告位变化将在下次抓取后自动对比",
+        "ads_bought": "本期买广告位的品牌：",
+        "ads_own": "平台自营 / 活动",
+        "ads_diff": "广告位变化",
+        "ads_new": "新买广告位的品牌：",
+        "ads_drop": "退出广告位的品牌：",
+        "ads_creative": "新广告创意：",
+        "hint_sort": "点击表头排序 · 价格单位 COP（哥伦比亚比索）",
+        "hint_price": "涨价红 · 降价绿",
+        "all_brands": "All · 全部品牌",
+        "switch_lang": "Ver en español",
+        "switch_href": "dashboard_es.html",
+        "lang_label": "语言 / Idioma",
+        "ads_filter_note": "当前按 <b>__B__</b> 筛选",
+        "ads_empty_brand": "该品牌当前无广告位投放",
+    },
+    "es": {
+        "title": "Panel de Inteligencia Competitiva de TV — Alkosto",
+        "subtitle": "Resumen diario de cambios · Estructura por marca · Fecha __DATE__",
+        "snapinfo": "__N__ instantáneas de productos · __M__ instantáneas de anuncios",
+        "sec_daily": "Resumen del día (__DATE__ · todas las marcas)",
+        "vs": "vs. __PREV__",
+        "price_changes": "Cambios de precio",
+        "listing": "Nuevos / Retirados",
+        "note_base": "Hoy es el <b>día base</b> (se registraron __N__ modelos de TV). Los <b>cambios de precio / altas y bajas / precio anterior</b> se completarán automáticamente a partir de la próxima captura; las proporciones y el listado ya están disponibles.",
+        "note_diff": "Las variaciones comparan <b>__PREV__</b> → <b>__DATE__</b>; la fecha de lanzamiento proviene del registro del producto.",
+        "sec_brands": "Explorar por marca (listado de SKU + participación por tamaño / tecnología)",
+        "search_ph": "Buscar modelo / SKU / tecnología / tamaño…",
+        "all_tech": "Todas las tecnologías",
+        "all_size": "Todos los tamaños",
+        "only_new": "Solo novedades",
+        "only_change": "Solo cambios de precio",
+        "rowcount": "Mostrando __A__ / __B__ modelos",
+        "th_product": "Producto / SKU",
+        "th_size": "Tamaño",
+        "th_tech": "Tecnología",
+        "th_res": "Resolución",
+        "th_hz": "Refresco",
+        "th_price": "Precio actual",
+        "th_prev": "Precio anterior",
+        "th_delta": "Variación",
+        "th_created": "Fecha de lanzamiento",
+        "brand_meta": "__N__ SKU en total · __M__ mostrados",
+        "pie_size": "Participación por tamaño",
+        "pie_tech": "Participación por tecnología",
+        "unspecified": "Sin especificar",
+        "badge_new": "Nuevo",
+        "badge_refurb": "Reacondicionado",
+        "badge_add": "Nuevo",
+        "badge_rem": "Retirado",
+        "orig_price": "Precio original",
+        "base": "Base",
+        "empty_price": "Sin cambios de precio hoy",
+        "empty_listing": "Sin altas ni bajas hoy",
+        "empty_rows": "No hay productos que coincidan",
+        "empty_pie": "Sin datos",
+        "cnt_price": "__N__ modelos",
+        "cnt_listing": "__A__ nuevos · __R__ retirados",
+        "sec_ads": "Monitoreo de espacios publicitarios (Kevel Sponsored)",
+        "ads_title": "Anuncios actuales · Marcas anunciantes",
+        "ads_hint": "Los cambios se compararán en la próxima captura",
+        "ads_bought": "Marcas con anuncios en este período:",
+        "ads_own": "Promoción propia de Alkosto",
+        "ads_diff": "Cambios en anuncios",
+        "ads_new": "Marcas que comenzaron a anunciar:",
+        "ads_drop": "Marcas que dejaron de anunciar:",
+        "ads_creative": "Nuevas creatividades:",
+        "hint_sort": "Clic en encabezado para ordenar · Precios en COP (pesos colombianos)",
+        "hint_price": "Alza en rojo · Baja en verde",
+        "all_brands": "Todas las marcas",
+        "switch_lang": "Ver en chino",
+        "switch_href": "dashboard.html",
+        "lang_label": "语言 / Idioma",
+        "ads_filter_note": "Filtrado por <b>__B__</b>",
+        "ads_empty_brand": "Esta marca no tiene anuncios actualmente",
+    },
+}
+
+
+def build_data(cfg):
+    snaps = M.list_snapshots()
+    if not snaps:
+        raise RuntimeError("No product snapshots found")
+    curr = M.load_snapshot(snaps[-1])
+    prev = M.load_snapshot(snaps[-2]) if len(snaps) >= 2 else None
+    products = curr["products"]
+    prev_products = prev["products"] if prev else {}
+
+    price_changes, additions, removals = [], [], []
+    if prev:
+        d = M.diff_catalogs(prev, curr, cfg.get("min_price_change_pct", 0.0))
+        price_changes = d["price_changes"]
+        additions = d["additions"]
+        removals = d["removals"]
+
+    change_map = {c["sku"]: c for c in price_changes}
+    add_skus = {a["sku"] for a in additions}
+    cutoff = (datetime.now() - timedelta(days=NEW_DAYS)).strftime("%Y-%m-%d")
+
+    rows = []
+    for sku, p in products.items():
+        q = dict(p)
+        ch = change_map.get(sku)
+        q["prev_price"] = ch["old_price"] if ch else (prev_products.get(sku, {}).get("price"))
+        q["delta"] = ch["delta"] if ch else None
+        q["pct"] = ch["pct"] if ch else None
+        q["direction"] = ch["direction"] if ch else None
+        q["is_price_change"] = bool(ch)
+        q["is_new_snapshot"] = sku in add_skus
+        cd = p.get("created_date") or ""
+        q["is_new_launch"] = bool(cd and cd >= cutoff)
+        rows.append(q)
+
+    ad_snaps = A.list_ad_snapshots()
+    curr_ads = A.load_ads(ad_snaps[-1]) if ad_snaps else {"ads": [], "ad_brands": [], "date": ""}
+    prev_ads = A.load_ads(ad_snaps[-2]) if len(ad_snaps) >= 2 else None
+    ad_diff = A.diff_ads(prev_ads, curr_ads) if prev_ads else None
+
+    return {
+        "cfg": cfg, "date": curr["date"], "captured_at": curr.get("captured_at", ""),
+        "prev_date": prev["date"] if prev else None, "snapshot_count": len(snaps),
+        "rows": rows, "price_changes": price_changes, "additions": additions,
+        "removals": removals, "curr_ads": curr_ads, "ad_diff": ad_diff,
+        "ad_snapshot_count": len(ad_snaps), "new_days": NEW_DAYS,
+    }
+
+
+TEMPLATE = r"""<!DOCTYPE html>
+<html lang="__LANG__"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__T_title__</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2329;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--up:#dc2626;--down:#16a34a;--new:#7c3aed;--qled:#4338ca;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:13px;line-height:1.5}
+.wrap{max-width:1500px;margin:0 auto;padding:24px 28px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+h1{font-size:22px;margin:0;font-weight:600;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:500;margin-left:6px}
+.sec-title{font-size:15px;font-weight:600;margin:22px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-title .small{font-size:11px;color:var(--muted);font-weight:400}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.panel h2{font-size:14px;margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.panel h2 .hint{font-size:11px;color:var(--muted);font-weight:400}
+.topgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1000px){.topgrid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:9px 10px;background:#fafbfc;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th:hover{color:var(--ink)}
+td{padding:8px 10px;border-bottom:1px solid #f0f1f3;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafbff}
+.prod{display:flex;gap:9px;align-items:center;min-width:250px}
+.prod img{width:40px;height:40px;object-fit:contain;border-radius:6px;background:#f5f6f8;flex-shrink:0}
+.prod a{color:var(--ink);text-decoration:none;font-weight:500;line-height:1.3}
+.prod a:hover{color:var(--accent)}
+.prod .sku{color:var(--muted);font-size:10px;margin-top:2px}
+.badge{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;font-weight:500;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.b-new{background:#f3e8ff;color:#7c3aed}
+.b-add{background:#dcfce7;color:#16a34a}
+.b-rem{background:#fee2e2;color:#dc2626}
+.b-tech{background:#eef2ff;color:#4338ca;white-space:nowrap}
+.nowrap{white-space:nowrap}
+.price{font-weight:600;white-space:nowrap}
+.prev{color:var(--muted);font-size:11px;white-space:nowrap}
+.delta.up{color:var(--up);font-weight:600}
+.delta.down{color:var(--down);font-weight:600}
+.delta.flat{color:var(--muted)}
+.num{text-align:right;white-space:nowrap}
+.muted{color:var(--muted)}
+.empty{padding:22px;color:var(--muted);text-align:center}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:9px 13px;font-size:12px;margin-bottom:16px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:500}
+.nav button:hover{border-color:var(--accent);color:var(--accent)}
+.nav button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav button.active .cnt{color:#d1d5db}
+.nav button .cnt{color:var(--muted);font-size:11px;margin-left:3px}
+.hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.lang-switch{display:inline-flex;align-items:center;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px 4px}
+.lang-label{font-size:11px;color:var(--muted);padding:0 6px 0 4px}
+.lang-opt{display:inline-block;padding:4px 11px;border-radius:6px;font-size:12px;font-weight:500;text-decoration:none;color:var(--muted)}
+.lang-opt.current{background:var(--ink);color:#fff}
+.lang-opt:not(.current):hover{background:#eef4ff;color:var(--accent)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+input[type=search],select{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 11px;font-size:12px;color:var(--ink);outline:none}
+input[type=search]{min-width:240px;flex:1;max-width:380px}
+input[type=search]:focus,select:focus{border-color:var(--accent)}
+.chk{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
+.brand-sec{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px;scroll-margin-top:16px}
+.brand-head{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);background:#fafbfc}
+.brand-head .bname{font-size:16px;font-weight:600;letter-spacing:.3px}
+.brand-head .bmeta{color:var(--muted);font-size:12px}
+.pies{display:flex;gap:26px;flex-wrap:wrap;padding:16px 18px;border-top:1px solid var(--line);background:#fcfdfe}
+.pie-box{display:flex;gap:14px;align-items:center}
+.pie-box .ptitle{font-size:12px;font-weight:600;color:var(--muted);align-self:flex-start;margin-top:2px;white-space:nowrap}
+.pie-legend{display:grid;gap:3px;font-size:11px}
+.pie-legend .lg{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pie-legend .sw{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.pie-legend .lk{color:var(--ink);min-width:44px}
+.pie-legend .lv{color:var(--muted);font-variant-numeric:tabular-nums}
+.pie-legend .lv b{color:var(--ink);font-weight:600}
+.ads-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:14px 16px}
+.adcard{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.adcard img{width:100%;height:115px;object-fit:contain;background:#fafbfc}
+.adcard .body{padding:9px 11px}
+.adcard .brand{font-weight:600;font-size:13px}
+.adcard .creative{color:var(--muted);font-size:11px;margin-top:3px;line-height:1.35}
+.adcard .adid{color:#9ca3af;font-size:10px;margin-top:5px}
+.adbrand-pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#f3e8ff;color:#7c3aed;font-size:12px;font-weight:500;margin:3px}
+</style></head><body>
+<div class="wrap">
+<header>
+<div><h1>__T_title__ <span class="tag">Televisores y Smart TV</span></h1>
+<div class="sub">__T_subtitle__</div></div>
+<div class="hdr-right">
+__LANG_SWITCH__
+<div class="sub" id="snapinfo"></div>
+</div>
+</header>
+
+<div class="sec-title" style="margin-top:4px"><span class="dot" style="background:var(--up)"></span>__T_sec_daily__<span class="small">__T_vs__</span></div>
+<div class="topgrid">
+  <div class="panel"><h2>__T_price_changes__ <span class="hint" id="pcount"></span></h2><div id="priceChangeBox" style="overflow-x:auto"></div></div>
+  <div class="panel"><h2>__T_listing__ <span class="hint" id="lcount"></span></h2><div id="listingBox" style="overflow-x:auto"></div></div>
+</div>
+<div class="note" id="baselinenote"></div>
+
+<div class="sec-title"><span class="dot" style="background:var(--accent)"></span>__T_sec_brands__</div>
+<div class="nav" id="brandnav">__BRAND_NAV__</div>
+<div class="toolbar">
+  <input type="search" id="q" placeholder="__T_search_ph__">
+  <select id="tech"><option value="">__T_all_tech__</option></select>
+  <select id="size"><option value="">__T_all_size__</option></select>
+  <label class="chk"><input type="checkbox" id="onlyNew"> __T_only_new__</label>
+  <label class="chk"><input type="checkbox" id="onlyChange"> __T_only_change__</label>
+  <span class="sub" id="rowcount"></span>
+</div>
+<div id="brandSections"></div>
+
+<div class="sec-title"><span class="dot" style="background:var(--new)"></span>__T_sec_ads__</div>
+<div class="panel"><h2>__T_ads_title__ <span class="hint" id="adFilterNote"></span></h2>
+<div style="padding:12px 16px 2px" id="adBrandSummary"></div>
+<div class="ads-grid" id="adsGrid"></div></div>
+<div class="panel" id="adDiffPanel" style="display:none"><h2>__T_ads_diff__</h2><div style="padding:12px 16px" id="adDiffBody"></div></div>
+
+</div>
+<script>
+const D = __PAYLOAD_JSON__;
+const L = __JS_L__;
+const SYM = D.currency_symbol;
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const cop = v => v==null?'—':SYM+Math.round(v).toLocaleString('en-US').replace(/,/g,'.');
+const tpl = (s, m) => s.replace(/__([A-Z_]+)__/g, (_,k)=>m[k]!=null?m[k]:'');
+let state = {brand:'ALL', q:'', tech:'', size:'', onlyNew:false, onlyChange:false, sortK:'price', sortDir:-1};
+
+const techs=[...new Set(D.rows.map(r=>r.tech).filter(Boolean))].sort();
+const sizes=[...new Set(D.rows.map(r=>r.size_in).filter(Boolean))].sort((a,b)=>a-b);
+document.getElementById('tech').innerHTML='<option value="">'+L.all_tech+'</option>'+techs.map(t=>`<option>${esc(t)}</option>`).join('');
+document.getElementById('size').innerHTML='<option value="">'+L.all_size+'</option>'+sizes.map(s=>`<option value="${s}">${s} "</option>`).join('');
+document.getElementById('snapinfo').textContent=tpl(L.snapinfo,{N:D.snapshot_count,M:D.ad_snapshot_count});
+document.getElementById('baselinenote').innerHTML = D.prev_date
+  ? tpl(L.note_diff,{PREV:D.prev_date,DATE:D.date})
+  : tpl(L.note_base,{N:D.rows.length});
+
+// ---- 饼状图（含"未标注"灰色扇区，保证 100% 闭合）----
+const TECH_COLORS = {'QLED':'#4338ca','Mini LED':'#7c3aed','OLED':'#db2777','LED':'#2563eb'};
+const SIZE_COLORS = ['#2563eb','#0ea5e9','#14b8a6','#10b981','#f59e0b','#f97316','#8b5cf6','#ec4899','#64748b','#84cc16'];
+const NONE_COLOR = '#9ca3af';
+function pie(dist, total, colorFn, labelFn){
+  if(!dist.length || !total) return '<div class="empty">'+L.empty_pie+'</div>';
+  const cx=64, cy=64, R=58;
+  let svg;
+  if(dist.length===1){
+    svg = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${colorFn(dist[0][0],0)}" stroke="#fff" stroke-width="1.5"><title>${labelFn(dist[0][0])}: ${dist[0][1]} · ${(dist[0][1]/total*100).toFixed(1)}%</title></circle>`;
+  } else {
+    let angle=-Math.PI/2;
+    const paths = dist.map(([k,n],i)=>{
+      const a = n/total*Math.PI*2;
+      const x1=cx+R*Math.cos(angle), y1=cy+R*Math.sin(angle);
+      angle+=a;
+      const x2=cx+R*Math.cos(angle), y2=cy+R*Math.sin(angle);
+      const large = a>Math.PI?1:0;
+      const d = `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${R} ${R} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+      return `<path d="${d}" fill="${colorFn(k,i)}" stroke="#fff" stroke-width="1.5"><title>${labelFn(k)}: ${n} · ${(n/total*100).toFixed(1)}%</title></path>`;
+    }).join('');
+    svg = `<svg viewBox="0 0 128 128" width="128" height="128">${paths}</svg>`;
+  }
+  const legend = dist.map(([k,n],i)=>{
+    const pct = total ? (n/total*100) : 0;
+    return `<div class="lg"><span class="sw" style="background:${colorFn(k,i)}"></span><span class="lk">${labelFn(k)}</span><span class="lv"><b>${n}</b> · ${pct.toFixed(1)}%</span></div>`;
+  }).join('');
+  return `<div class="pie-box">${svg}<div class="pie-legend">${legend}</div></div>`;
+}
+
+// ---- 顶部：当日价格变动 ----
+const pc=D.price_changes;
+document.getElementById('pcount').textContent = pc.length ? tpl(L.cnt_price,{N:pc.length}) : '';
+document.getElementById('priceChangeBox').innerHTML = pc.length
+ ? `<table><thead><tr><th>${L.th_product}</th><th>${L.th_size}</th><th class="num">${L.th_price}</th><th class="num">${L.th_delta}</th></tr></thead><tbody>`+
+   pc.map(c=>`<tr><td><a href="${esc(c.url)}" target="_blank">${esc(c.name)}</a><div class="sku muted">${esc(c.brand)} · SKU ${esc(c.sku)}</div></td>
+     <td class="num">—</td>
+     <td class="num prev">${cop(c.old_price)}</td><td class="num price">${cop(c.new_price)}</td>
+     <td class="num delta ${c.direction}">${c.delta>0?'+':'-'}${cop(Math.abs(c.delta))} (${c.delta>0?'+':'-'}${Math.abs(c.pct).toFixed(1)}%)</td></tr>`).join('')+
+   '</tbody></table>'
+ : '<div class="empty">'+L.empty_price+'</div>';
+
+// ---- 顶部：当日上新 / 下架 ----
+const adds=D.additions, rems=D.removals;
+document.getElementById('lcount').textContent = (adds.length+rems.length) ? tpl(L.cnt_listing,{A:adds.length,R:rems.length}) : '';
+const listingRows = [
+  ...adds.map(r=>({r,type:L.badge_add,cls:'b-add'})),
+  ...rems.map(r=>({r,type:L.badge_rem,cls:'b-rem'}))
+];
+document.getElementById('listingBox').innerHTML = listingRows.length
+ ? `<table><thead><tr><th></th><th>${L.th_product}</th><th class="num">${L.th_price}</th></tr></thead><tbody>`+
+   listingRows.map(({r,type,cls})=>`<tr><td><span class="badge ${cls}">${type}</span></td>
+     <td><a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a><div class="sku muted">${esc(r.brand)} · SKU ${esc(r.sku)}</div></td>
+     <td class="num price">${cop(r.price)}</td></tr>`).join('')+
+   '</tbody></table>'
+ : '<div class="empty">'+L.empty_listing+'</div>';
+
+// ---- 按品牌栏目：先 SKU 表，后饼图；受品牌筛选联动 ----
+function renderBrands(){
+  let visibleTotal=0;
+  const shownBrands = state.brand==='ALL' ? D.brand_names : D.brand_names.filter(b=>b===state.brand);
+  const html = shownBrands.map(b=>{
+    const all = D.rows.filter(r=>r.brand===b);
+    const list = all.filter(r=>{
+      if(state.tech && r.tech!==state.tech) return false;
+      if(state.size && String(r.size_in)!==state.size) return false;
+      if(state.onlyNew && !r.is_new_launch && !r.is_new_snapshot) return false;
+      if(state.onlyChange && !r.is_price_change) return false;
+      if(state.q){
+        const q=state.q.toLowerCase();
+        const hay=[r.name,r.sku,r.brand,r.tech,r.resolution,r.size_in,r.hz].join(' ').toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if(!list.length) return '';
+    visibleTotal += list.length;
+    const n=all.length;
+
+    // 分布统计：空值归入"未标注"扇区，使饼图总数 == n，完全闭合
+    const sizeMap=new Map(), techMap=new Map();
+    let sizeNone=0, techNone=0;
+    all.forEach(r=>{
+      if(r.size_in) sizeMap.set(r.size_in,(sizeMap.get(r.size_in)||0)+1); else sizeNone++;
+      if(r.tech) techMap.set(r.tech,(techMap.get(r.tech)||0)+1); else techNone++;
+    });
+    const sizeDist=[...sizeMap].sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+    const techDist=[...techMap].sort((a,b)=>b[1]-a[1]);
+    if(sizeNone) sizeDist.push(['__none__',sizeNone]);
+    if(techNone) techDist.push(['__none__',techNone]);
+
+    const k=state.sortK, dir=state.sortDir;
+    const sorted=[...list].sort((a,b)=>{
+      let x=a[k], y=b[k];
+      if(typeof x==='number'||typeof y==='number'){x=x==null?-1e18:x;y=y==null?-1e18:y;return (x-y)*dir;}
+      return String(x||'').localeCompare(String(y||''))*dir;
+    });
+    const rowsHtml = sorted.map(r=>{
+      let badges='';
+      if(r.is_new_launch||r.is_new_snapshot) badges+='<span class="badge b-new">'+L.badge_new+'</span>';
+      if(r.refurbished) badges+='<span class="badge" style="background:#f3f4f6;color:#6b7280">'+L.badge_refurb+'</span>';
+      let delta='<span class="delta flat">—</span>';
+      if(r.direction){
+        const cls=r.direction==='up'?'up':'down';
+        const sign=r.delta>0?'+':'-';
+        delta=`<span class="delta ${cls}">${sign}${cop(Math.abs(r.delta))} (${sign}${Math.abs(r.pct).toFixed(1)}%)</span>`;
+      }
+      const disc=(r.list_price && r.price && r.list_price>r.price)?`<div class="prev">${L.orig_price} ${cop(r.list_price)}</div>`:'';
+      return `<tr>
+        <td><div class="prod">${r.image?`<img src="${esc(r.image)}" loading="lazy">`:''}<div>
+          <a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a>${badges}
+          <div class="sku">SKU ${esc(r.sku)}</div></div></div></td>
+        <td class="num">${r.size_in?r.size_in+'"':'—'}</td>
+        <td>${r.tech?`<span class="badge b-tech">${esc(r.tech)}</span>`:'—'}</td>
+        <td class="nowrap">${esc(r.resolution||'—')}</td>
+        <td class="num nowrap">${r.hz?r.hz+' Hz':'—'}</td>
+        <td class="num"><span class="price">${cop(r.price)}</span>${disc}</td>
+        <td class="num prev">${r.prev_price?cop(r.prev_price):(D.prev_date?'—':L.base)}</td>
+        <td class="num nowrap">${delta}</td>
+        <td class="nowrap">${esc(r.created_date||'—')}</td>
+      </tr>`;
+    }).join('');
+    return `<div class="brand-sec" id="sec-${b}">
+      <div class="brand-head"><span class="bname">${esc(b)}</span><span class="bmeta">${tpl(L.brand_meta,{N:n,M:list.length})}</span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr>
+          <th data-k="name" style="min-width:280px">${L.th_product}</th>
+          <th data-k="size_in" class="num">${L.th_size}</th>
+          <th data-k="tech">${L.th_tech}</th>
+          <th data-k="resolution">${L.th_res}</th>
+          <th data-k="hz" class="num">${L.th_hz}</th>
+          <th data-k="price" class="num">${L.th_price}</th>
+          <th data-k="prev_price" class="num">${L.th_prev}</th>
+          <th data-k="pct" class="num">${L.th_delta}</th>
+          <th data-k="created_date">${L.th_created}</th>
+        </tr></thead><tbody>${rowsHtml}</tbody></table></div>
+      <div class="pies">
+        <div class="pie-box"><div class="ptitle">${L.pie_size}</div>${pie(sizeDist,n,(_,i)=>SIZE_COLORS[i%SIZE_COLORS.length],k=>k==='__none__'?L.unspecified:k+'"')}</div>
+        <div class="pie-box"><div class="ptitle">${L.pie_tech}</div>${pie(techDist,n,k=>k==='__none__'?NONE_COLOR:(TECH_COLORS[k]||'#64748b'),k=>k==='__none__'?L.unspecified:k)}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('brandSections').innerHTML = html || '<div class="empty">'+L.empty_rows+'</div>';
+  document.getElementById('rowcount').textContent=tpl(L.rowcount,{A:visibleTotal,B:D.rows.length});
+  document.querySelectorAll('#brandSections th[data-k]').forEach(th=>th.addEventListener('click',()=>{
+    const k=th.dataset.k;
+    if(state.sortK===k) state.sortDir*=-1; else {state.sortK=k;state.sortDir=(k==='name'||k==='tech')?1:-1;}
+    renderBrands();
+  }));
+}
+renderBrands();
+
+// ---- 广告位（固定显示全部，不受品牌筛选影响）----
+function renderAds(){
+  const ads=D.curr_ads.ads||[];
+  document.getElementById('adFilterNote').textContent=L.ads_hint;
+  document.getElementById('adBrandSummary').innerHTML='<div style="margin-bottom:8px"><b>'+L.ads_bought+'</b>'+
+    ((D.curr_ads.ad_brands||[]).map(b=>`<span class="adbrand-pill">${esc(b)}</span>`).join('')||'—')+'</div>';
+  document.getElementById('adsGrid').innerHTML=ads.map(a=>`<div class="adcard">
+    ${a.image?`<img src="${esc(a.image)}" loading="lazy">`:''}
+    <div class="body"><div class="brand">${a.brand?esc(a.brand):'<span class="muted">'+L.ads_own+'</span>'}</div>
+    <div class="creative">${esc(a.creative)}</div><div class="adid">Ad ID ${esc(a.ad_id)}</div></div></div>`).join('');
+  const diffPanel=document.getElementById('adDiffPanel');
+  if(D.ad_diff){
+    const ad=D.ad_diff;
+    const any=ad.new_brands.length||ad.dropped_brands.length||ad.new_creatives.length||ad.dropped_creatives.length;
+    diffPanel.style.display = any ? 'block' : 'none';
+    if(any){
+      document.getElementById('adDiffBody').innerHTML=
+        (ad.new_brands.length?`<p><b style="color:var(--new)">${L.ads_new}</b>${ad.new_brands.join(', ')}</p>`:'')+
+        (ad.dropped_brands.length?`<p><b style="color:var(--muted)">${L.ads_drop}</b>${ad.dropped_brands.join(', ')}</p>`:'')+
+        (ad.new_creatives.length?`<p><b>${L.ads_creative}</b>${ad.new_creatives.map(c=>esc(c.creative)).join(' / ')}</p>`:'');
+    }
+  } else { diffPanel.style.display='none'; }
+}
+renderAds();
+
+// ---- 事件 ----
+document.getElementById('brandnav').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  state.brand=b.dataset.target;
+  document.querySelectorAll('#brandnav button').forEach(x=>x.classList.toggle('active',x===b));
+  renderBrands();
+});
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value.trim();renderBrands();});
+document.getElementById('tech').addEventListener('change',e=>{state.tech=e.target.value;renderBrands();});
+document.getElementById('size').addEventListener('change',e=>{state.size=e.target.value;renderBrands();});
+document.getElementById('onlyNew').addEventListener('change',e=>{state.onlyNew=e.target.checked;renderBrands();});
+document.getElementById('onlyChange').addEventListener('change',e=>{state.onlyChange=e.target.checked;renderBrands();});
+</script></body></html>"""
+
+
+def render(data, lang="zh"):
+    cfg = data["cfg"]
+    t = I18N[lang]
+    rows = data["rows"]
+    brands = collections.Counter(r["brand"] for r in rows if r["brand"])
+    brand_names = [b for b, _ in brands.most_common()]
+
+    payload = {
+        "rows": rows, "brand_names": brand_names,
+        "price_changes": data["price_changes"],
+        "additions": data["additions"], "removals": data["removals"],
+        "curr_ads": data["curr_ads"], "ad_diff": data["ad_diff"],
+        "new_days": data["new_days"], "currency_symbol": cfg["currency_symbol"],
+        "date": data["date"], "prev_date": data["prev_date"],
+        "snapshot_count": data["snapshot_count"], "ad_snapshot_count": data["ad_snapshot_count"],
+    }
+    payload_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    brand_nav = (
+        f'<button class="active" data-target="ALL">{t["all_brands"]} <span class="cnt">{len(rows)}</span></button>'
+        + "".join(
+            f'<button data-target="{b}">{b} <span class="cnt">{brands[b]}</span></button>'
+            for b in brand_names
+        )
+    )
+
+    if lang == "zh":
+        lang_switch = (
+            '<div class="lang-switch"><span class="lang-label">语言 / Idioma</span>'
+            '<span class="lang-opt current">中文</span>'
+            '<a class="lang-opt" href="dashboard_es.html">Español</a></div>'
+        )
+    else:
+        lang_switch = (
+            '<div class="lang-switch"><span class="lang-label">语言 / Idioma</span>'
+            '<a class="lang-opt" href="dashboard.html">中文</a>'
+            '<span class="lang-opt current">Español</span></div>'
+        )
+
+    parts = TEMPLATE.split("<script>", 1)
+    head, script = parts[0], "<script>" + parts[1]
+    head = head.replace("__LANG_SWITCH__", lang_switch)
+
+    # Head: text placeholders first, then inline variables (in case text expanded new vars)
+    for key, text in t.items():
+        head = head.replace("__T_" + key + "__", text)
+    head = (head
+            .replace("__DATE__", str(data["date"]))
+            .replace("__PREV__", str(data["prev_date"] or t["base"]))
+            .replace("__N__", str(len(rows)))
+            .replace("__BRAND_NAV__", brand_nav)
+            .replace("__LANG__", "zh-CN" if lang == "zh" else "es"))
+
+    # Script: only data + language pack (language pack intentionally keeps __DATE__/__PREV__ for runtime tpl())
+    script = (script
+              .replace("__PAYLOAD_JSON__", payload_json)
+              .replace("__JS_L__", json.dumps(t, ensure_ascii=False)))
+    return head + script
+
+
+def main():
+    cfg = M.load_config()
+    data = build_data(cfg)
+    zh = render(data, "zh")
+    es = render(data, "es")
+    with open(OUT_ZH, "w", encoding="utf-8") as f:
+        f.write(zh)
+    with open(OUT_ES, "w", encoding="utf-8") as f:
+        f.write(es)
+    print(json.dumps({
+        "date": data["date"], "products": len(data["rows"]),
+        "zh": OUT_ZH, "es": OUT_ES,
+        "with_hz": sum(1 for r in data["rows"] if r.get("hz")),
+        "size_bytes": {"zh": len(zh), "es": len(es)},
+    }, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

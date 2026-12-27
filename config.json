@@ -1,0 +1,28 @@
+{
+  "site": "Alkosto",
+  "site_url": "https://www.alkosto.com",
+  "category_name": "Televisores y Smart TV",
+  "category_path": "BI_TVVI_ALKOS/BI_120_ALKOS",
+  "algolia": {
+    "app_id": "QX5IPS1B1Q",
+    "api_key": "NmQ4MmU4MzI2NmI1MjkyY2IyYzEyYjM0NDliMmNmZTBlODYzODIzNmY5YWM3Mzc1NjlmNzM2NTI0ZmJlYWMzZWZpbHRlcnM9YXZhaWxhYmxlQnV5QnV0Tm90VmlzaWJsZV9ib29sZWFuJTNBZmFsc2U=",
+    "index": "alkostoIndexAlgoliaPRD",
+    "host": "https://qx5ips1b1q-dsn.algolia.net"
+  },
+  "currency": "COP",
+  "currency_symbol": "COL$",
+  "price_field": "discountprice_double",
+  "list_price_field": "pricevalue_cop_double",
+  "min_price_change_pct": 0.0,
+  "email": {
+    "enabled": false,
+    "smtp_host": "",
+    "smtp_port": 587,
+    "smtp_user": "",
+    "smtp_password": "",
+    "use_tls": true,
+    "from_name": "Alkosto TV Monitor",
+    "recipients": []
+  },
+  "report_language": "en"
+}
