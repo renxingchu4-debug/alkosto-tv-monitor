@@ -35,6 +35,9 @@ jobs:
         with:
           chrome-version: stable
 
+      - name: Refresh monthly-average USD rate (only when month changes)
+        run: python fx.py
+
       - name: Run daily fetch + snapshot + diff
         run: |
           export CHROME_BIN="${CHROME_PATH:-$(command -v google-chrome || command -v chromium)}"
@@ -54,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add snapshots/ ads/ docs/ daily_result.json
+          git add snapshots/ ads/ docs/ config.json daily_result.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

@@ -99,6 +99,11 @@ I18N = {
         "m_add": "上新", "m_rem": "下架", "m_brands": "涉及品牌", "m_detail": "明细",
         "m_empty": "暂无月度复盘数据（累积快照后自动生成）",
         "m_expand": "展开", "m_collapse": "收起",
+        "th_orig": "原价",
+        "th_prev": "上次价格",
+        "price_note": "所有价格附美金价（按 __P__ 月均汇率 1 USD = __R__ COP 换算）",
+        "usd_approx": "≈ US$",
+        "pc_hint": "按 SKU 分组 · 一周内多次变动逐条列出 · 涨价红 / 降价绿",
     },
     "es": {
         "title": "Panel de Inteligencia Competitiva de TV — Alkosto",
@@ -170,6 +175,10 @@ I18N = {
         "m_add": "Nuevos", "m_rem": "Retirados", "m_brands": "Marcas", "m_detail": "Detalle",
         "m_empty": "Sin datos mensuales aún (se acumula con las instantáneas diarias)",
         "m_expand": "Ver", "m_collapse": "Ocultar",
+        "th_orig": "Precio original",
+        "price_note": "Todos los precios incluyen equivalente en USD (tasa media de __P__: 1 USD = __R__ COP)",
+        "usd_approx": "≈ US$",
+        "pc_hint": "Agrupado por SKU · cada cambio de la semana en su fila · alza rojo / baja verde",
     },
 }
 
@@ -220,7 +229,29 @@ def build_data(cfg):
     top_daily = window_days(TOP_WINDOW_DAYS)
     month_daily = window_days(MONTH_WINDOW_DAYS)
 
-    # Top: merge last-7-day changes, tag each with its date, newest price per SKU.
+    # Top price changes: keep EVERY change in the 7-day window (not deduped),
+    # each tagged with its date and the product's list (original) price, then
+    # group by SKU so one SKU's multiple changes appear as consecutive Excel-like rows.
+    list_price_by_sku = {sku: p.get("list_price") for sku, p in products.items()}
+    for snap in snaps[:-1]:
+        for sku, p in M.load_snapshot(snap)["products"].items():
+            list_price_by_sku.setdefault(sku, p.get("list_price"))
+
+    top_price = []
+    for day in top_daily:
+        for c in day["price_changes"]:
+            rec = dict(c)
+            rec["date"] = day["date"]
+            rec["list_price"] = list_price_by_sku.get(c["sku"])
+            top_price.append(rec)
+    # Group by SKU (and within SKU by date ascending), SKU groups ordered by
+    # most recent change date descending so the freshest activity is on top.
+    top_price.sort(key=lambda x: (x["sku"], x["date"]))
+    sku_order = {}
+    for r in top_price:
+        sku_order[r["sku"]] = max(sku_order.get(r["sku"], ""), r["date"])
+    top_price.sort(key=lambda x: (-int(sku_order[x["sku"]].replace("-", "")), x["sku"], x["date"]))
+
     def merge_changes(days_list, key):
         latest = {}
         for day in days_list:
@@ -230,7 +261,6 @@ def build_data(cfg):
                 latest[item["sku"]] = rec
         return sorted(latest.values(), key=lambda x: x["date"], reverse=True)
 
-    top_price = merge_changes(top_daily, "price_changes")
     top_add = merge_changes(top_daily, "additions")
     top_rem = merge_changes(top_daily, "removals")
     # A SKU both added and removed within the window is not a net listing change
@@ -271,6 +301,8 @@ def build_data(cfg):
         "top_price": top_price, "top_add": top_add, "top_rem": top_rem,
         "top_window": TOP_WINDOW_DAYS, "month_window": MONTH_WINDOW_DAYS,
         "month_daily": month_daily,
+        "usd_rate": cfg.get("usd_rate"), "usd_rate_period": cfg.get("usd_rate_period", ""),
+        "usd_rate_days": cfg.get("usd_rate_days", 0), "usd_rate_source": cfg.get("usd_rate_source", ""),
     }
 
 
@@ -313,6 +345,10 @@ tr:hover td{background:#fafbff}
 .b-tech{background:#eef2ff;color:#4338ca;white-space:nowrap}
 .nowrap{white-space:nowrap}
 .price{font-weight:600;white-space:nowrap}
+.usd{color:var(--muted);font-size:10px;font-weight:400;white-space:nowrap}
+.fx-note{background:#eef4ff;color:#1e40af;border:1px solid #dbeafe;border-radius:8px;padding:7px 12px;font-size:11px;margin-bottom:14px}
+.sku-grp{border-top:2px solid var(--line)}
+.sku-grp:first-child{border-top:none}
 .prev{color:var(--muted);font-size:11px;white-space:nowrap}
 .delta.up{color:var(--up);font-weight:600}
 .delta.down{color:var(--down);font-weight:600}
@@ -382,6 +418,7 @@ __LANG_SWITCH__
 </header>
 
 <div class="sec-title" style="margin-top:4px"><span class="dot" style="background:var(--up)"></span>__T_sec_daily__<span class="small">__T_sec_daily_hint__</span></div>
+<div class="fx-note" id="fxNote"></div>
 <div class="topgrid">
   <div class="panel"><h2>__T_price_changes__ <span class="hint" id="pcount"></span></h2><div id="priceChangeBox" style="overflow-x:auto"></div></div>
   <div class="panel"><h2>__T_listing__ <span class="hint" id="lcount"></span></h2><div id="listingBox" style="overflow-x:auto"></div></div>
@@ -416,6 +453,9 @@ const L = __JS_L__;
 const SYM = D.currency_symbol;
 const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const cop = v => v==null?'—':SYM+Math.round(v).toLocaleString('en-US').replace(/,/g,'.');
+const USD_RATE = D.usd_rate || null;
+const usd = v => (USD_RATE && v!=null) ? L.usd_approx+Number(v/USD_RATE).toFixed(2) : '';
+const copUsd = v => v==null?'—':`<span class="price">${cop(v)}</span>${usd(v)?`<div class="usd">${usd(v)}</div>`:''}`;
 const tpl = (s, m) => s.replace(/__([A-Z_]+)__/g, (_,k)=>m[k]!=null?m[k]:'');
 let state = {brand:'ALL', q:'', tech:'', size:'', onlyNew:false, onlyChange:false, sortK:'price', sortDir:-1};
 
@@ -458,16 +498,26 @@ function pie(dist, total, colorFn, labelFn){
   return `<div class="pie-box">${svg}<div class="pie-legend">${legend}</div></div>`;
 }
 
-// ---- 顶部：近 7 天价格变动（每条带日期）----
+// ---- 汇率说明 ----
+document.getElementById('fxNote').innerHTML = USD_RATE
+  ? tpl(L.price_note,{P:D.usd_rate_period,R:USD_RATE.toLocaleString('en-US')}) : '';
+
+// ---- 顶部：近 7 天价格变动（以 SKU 分组，一周内多次变动逐条列出）----
+// 列顺序：SKU/商品 → 日期 → 原价 → 上次价格 → 现价 → 涨跌（日期与价格紧挨）
 const pc=D.top_price;
 document.getElementById('pcount').textContent = pc.length ? tpl(L.cnt_price,{N:pc.length}) : '';
 document.getElementById('priceChangeBox').innerHTML = pc.length
- ? `<table><thead><tr><th>${L.th_date}</th><th>${L.th_product}</th><th class="num">${L.th_price}</th><th class="num">${L.th_delta}</th></tr></thead><tbody>`+
-   pc.map(c=>`<tr><td class="nowrap muted">${esc(c.date)}</td>
-     <td><a href="${esc(c.url)}" target="_blank">${esc(c.name)}</a><div class="sku muted">${esc(c.brand)} · SKU ${esc(c.sku)}</div></td>
-     <td class="num prev">${cop(c.old_price)}</td><td class="num price">${cop(c.new_price)}</td>
-     <td class="num delta ${c.direction}">${c.delta>0?'+':'-'}${cop(Math.abs(c.delta))} (${c.delta>0?'+':'-'}${Math.abs(c.pct).toFixed(1)}%)</td></tr>`).join('')+
-   '</tbody></table>'
+ ? `<table><thead><tr><th>${L.th_product} / SKU</th><th>${L.th_date}</th><th class="num">${L.th_orig}</th><th class="num">${L.th_prev}</th><th class="num">${L.th_price}</th><th class="num">${L.th_delta}</th></tr></thead><tbody>`+
+   pc.map((c,idx)=>{
+     const first = idx===0 || pc[idx-1].sku!==c.sku;
+     return `<tr class="${first?'sku-grp':''}"><td>${first?`<a href="${esc(c.url)}" target="_blank">${esc(c.name)}</a><div class="sku muted">${esc(c.brand)} · SKU ${esc(c.sku)}</div>`:'<span class="muted">↳ 同上 SKU</span>'}</td>
+     <td class="nowrap muted">${esc(c.date)}</td>
+     <td class="num prev">${copUsd(c.list_price)}</td>
+     <td class="num prev">${copUsd(c.old_price)}</td>
+     <td class="num">${copUsd(c.new_price)}</td>
+     <td class="num delta ${c.direction}">${c.delta>0?'+':'-'}${cop(Math.abs(c.delta))} (${c.delta>0?'+':'-'}${Math.abs(c.pct).toFixed(1)}%)${usd(Math.abs(c.delta))?`<div class="usd">${c.delta>0?'+':'-'}${usd(Math.abs(c.delta))}</div>`:''}</td></tr>`;
+   }).join('')+
+   '</tbody></table><div style="padding:0 14px 10px;font-size:11px;color:var(--muted)">'+L.pc_hint+'</div>'
  : '<div class="empty">'+tpl(L.empty_price,{D:D.top_window})+'</div>';
 
 // ---- 顶部：近 7 天上新 / 下架 ----
@@ -481,7 +531,7 @@ document.getElementById('listingBox').innerHTML = listingRows.length
  ? `<table><thead><tr><th>${L.th_date}</th><th></th><th>${L.th_product}</th><th class="num">${L.th_price}</th></tr></thead><tbody>`+
    listingRows.map(({r,type,cls})=>`<tr><td class="nowrap muted">${esc(r.date)}</td><td><span class="badge ${cls}">${type}</span></td>
      <td><a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a><div class="sku muted">${esc(r.brand)} · SKU ${esc(r.sku)}</div></td>
-     <td class="num price">${cop(r.price)}</td></tr>`).join('')+
+     <td class="num">${copUsd(r.price)}</td></tr>`).join('')+
    '</tbody></table>'
  : '<div class="empty">'+tpl(L.empty_listing,{D:D.top_window})+'</div>';
 
@@ -492,9 +542,9 @@ function renderMonth(){
   const rowsHtml = [...days].reverse().map((d,i)=>{
     const brands=[...new Set([...d.price_changes,...d.additions,...d.removals].map(x=>x.brand).filter(Boolean))].sort();
     const detail = `
-      ${d.price_changes.map(c=>`<div><span class="mtag ${c.direction}">${c.direction==='up'?'+':'-'}${Math.abs(c.pct).toFixed(1)}%</span><a href="${esc(c.url)}" target="_blank">${esc(c.name)}</a> <span class="muted">${cop(c.old_price)} → ${cop(c.new_price)}</span></div>`).join('')}
-      ${d.additions.map(r=>`<div><span class="mtag add">${L.badge_add}</span><a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a> <span class="muted">${cop(r.price)}</span></div>`).join('')}
-      ${d.removals.map(r=>`<div><span class="mtag rem">${L.badge_rem}</span><a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a> <span class="muted">${cop(r.price)}</span></div>`).join('')}` || '<div class="muted">—</div>';
+      ${d.price_changes.map(c=>`<div><span class="mtag ${c.direction}">${c.direction==='up'?'+':'-'}${Math.abs(c.pct).toFixed(1)}%</span><a href="${esc(c.url)}" target="_blank">${esc(c.name)}</a> <span class="muted">${cop(c.old_price)} → ${cop(c.new_price)}${usd(c.new_price)?' ('+usd(c.new_price)+')':''}</span></div>`).join('')}
+      ${d.additions.map(r=>`<div><span class="mtag add">${L.badge_add}</span><a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a> <span class="muted">${cop(r.price)}${usd(r.price)?' ('+usd(r.price)+')':''}</span></div>`).join('')}
+      ${d.removals.map(r=>`<div><span class="mtag rem">${L.badge_rem}</span><a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a> <span class="muted">${cop(r.price)}${usd(r.price)?' ('+usd(r.price)+')':''}</span></div>`).join('')}` || '<div class="muted">—</div>';
     return `<tr class="mrow" data-day="${i}"><td class="nowrap"><b>${esc(d.date)}</b></td>
       <td class="num"><b>${d.price_changes.length}</b></td>
       <td class="num delta up">${d.up}</td><td class="num delta down">${d.down}</td>
@@ -564,7 +614,7 @@ function renderBrands(){
         const sign=r.delta>0?'+':'-';
         delta=`<span class="delta ${cls}">${sign}${cop(Math.abs(r.delta))} (${sign}${Math.abs(r.pct).toFixed(1)}%)</span>`;
       }
-      const disc=(r.list_price && r.price && r.list_price>r.price)?`<div class="prev">${L.orig_price} ${cop(r.list_price)}</div>`:'';
+      const disc=(r.list_price && r.price && r.list_price>r.price)?`<div class="prev">${L.orig_price} ${cop(r.list_price)}${usd(r.list_price)?' ('+usd(r.list_price)+')':''}</div>`:'';
       return `<tr>
         <td><div class="prod">${r.image?`<img src="${esc(r.image)}" loading="lazy">`:''}<div>
           <a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a>${badges}
@@ -573,9 +623,9 @@ function renderBrands(){
         <td>${r.tech?`<span class="badge b-tech">${esc(r.tech)}</span>`:'—'}</td>
         <td class="nowrap">${esc(r.resolution||'—')}</td>
         <td class="num nowrap">${r.hz?r.hz+' Hz':'—'}</td>
-        <td class="num"><span class="price">${cop(r.price)}</span>${disc}</td>
-        <td class="num prev">${r.prev_price?cop(r.prev_price):(D.prev_date?'—':L.base)}</td>
-        <td class="num nowrap">${delta}</td>
+        <td class="num">${copUsd(r.price)}${disc}</td>
+        <td class="num prev">${r.prev_price?cop(r.prev_price)+(usd(r.prev_price)?`<div class="usd">${usd(r.prev_price)}</div>`:''):(D.prev_date?'—':L.base)}</td>
+        <td class="num nowrap">${delta}${r.delta&&usd(r.delta)?`<div class="usd">${r.delta>0?'+':'-'}${usd(Math.abs(r.delta))}</div>`:''}</td>
         <td class="nowrap">${esc(r.created_date||'—')}</td>
       </tr>`;
     }).join('');
@@ -668,6 +718,8 @@ def render(data, lang="zh"):
         "top_window": data["top_window"], "month_window": data["month_window"],
         "month_daily": [{**d, "price_changes": d["price_changes"], "additions": d["additions"], "removals": d["removals"]}
                         for d in data["month_daily"]],
+        "usd_rate": data["usd_rate"], "usd_rate_period": data["usd_rate_period"],
+        "usd_rate_days": data["usd_rate_days"], "usd_rate_source": data["usd_rate_source"],
     }
     payload_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     brand_nav = (
