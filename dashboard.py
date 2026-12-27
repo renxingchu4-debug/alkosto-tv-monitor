@@ -104,6 +104,7 @@ I18N = {
         "price_note": "所有价格附美金价（按 __P__ 月均汇率 1 USD = __R__ COP 换算）",
         "usd_approx": "≈ US$",
         "pc_hint": "同一 SKU 的多次变动合并展示 · 仅记录客户实付价（不含营销原价）· 涨价红 / 降价绿",
+        "pc_filter_label": "筛选品牌",
     },
     "es": {
         "title": "Panel de Inteligencia Competitiva de TV — Alkosto",
@@ -179,6 +180,7 @@ I18N = {
         "price_note": "Todos los precios incluyen equivalente en USD (tasa media de __P__: 1 USD = __R__ COP)",
         "usd_approx": "≈ US$",
         "pc_hint": "Cambios del mismo SKU agrupados · solo precio que paga el cliente (sin precio de lista) · alza rojo / baja verde",
+        "pc_filter_label": "Filtrar marca",
     },
 }
 
@@ -364,6 +366,13 @@ tr:hover td{background:#fafbff}
 .nav button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .nav button.active .cnt{color:#d1d5db}
 .nav button .cnt{color:var(--muted);font-size:11px;margin-left:3px}
+.pc-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--line);background:#fafbfc}
+.pc-filter-label{font-size:11px;color:var(--muted);font-weight:500;white-space:nowrap}
+.pc-chips{display:flex;gap:5px;flex-wrap:wrap}
+.pc-chip{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:3px 9px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:500}
+.pc-chip:hover{border-color:var(--accent);color:var(--accent)}
+.pc-chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pc-chip .cnt{opacity:.7;margin-left:3px;font-weight:400}
 .hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .lang-switch{display:inline-flex;align-items:center;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px 4px}
 .lang-label{font-size:11px;color:var(--muted);padding:0 6px 0 4px}
@@ -421,7 +430,9 @@ __LANG_SWITCH__
 <div class="sec-title" style="margin-top:4px"><span class="dot" style="background:var(--up)"></span>__T_sec_daily__<span class="small">__T_sec_daily_hint__</span></div>
 <div class="fx-note" id="fxNote"></div>
 <div class="topgrid">
-  <div class="panel"><h2>__T_price_changes__ <span class="hint" id="pcount"></span></h2><div id="priceChangeBox" style="overflow-x:auto"></div></div>
+  <div class="panel"><h2>__T_price_changes__ <span class="hint" id="pcount"></span></h2>
+    <div class="pc-filter"><span class="pc-filter-label">__T_pc_filter_label__</span><div class="pc-chips" id="pcFilter"></div></div>
+    <div id="priceChangeBox" style="overflow-x:auto"></div></div>
   <div class="panel"><h2>__T_listing__ <span class="hint" id="lcount"></span></h2><div id="listingBox" style="overflow-x:auto"></div></div>
 </div>
 <div class="note" id="baselinenote"></div>
@@ -505,23 +516,41 @@ document.getElementById('fxNote').innerHTML = USD_RATE
 
 // ---- 顶部：近 7 天价格变动（SKU 单元格跨行合并，右侧每行一条变动）----
 // 只关注客户此刻实际支付价（现价） + 上次价格 + 涨跌，不含平台营销原价
-const pc=D.top_price;
-document.getElementById('pcount').textContent = pc.length ? tpl(L.cnt_price,{N:pc.length}) : '';
-// 按 SKU 分组为连续块
-const groups=[];
-pc.forEach(c=>{
-  if(!groups.length || groups[groups.length-1].sku!==c.sku) groups.push({sku:c.sku,first:c,rows:[]});
-  groups[groups.length-1].rows.push(c);
+// 品牌筛选容器：按品牌过滤变动记录
+let pcBrand='ALL';
+const pcAll=D.top_price;
+function renderPriceChanges(){
+  const pc = pcBrand==='ALL' ? pcAll : pcAll.filter(c=>c.brand===pcBrand);
+  // 品牌 chip（按变动条数降序）
+  const brandCounts={};
+  pcAll.forEach(c=>{ brandCounts[c.brand]=(brandCounts[c.brand]||0)+1; });
+  const chipBrands=Object.keys(brandCounts).sort((a,b)=>brandCounts[b]-brandCounts[a]);
+  document.getElementById('pcFilter').innerHTML =
+    `<button class="pc-chip ${pcBrand==='ALL'?'active':''}" data-b="ALL">${L.all_brands} <span class="cnt">${pcAll.length}</span></button>`+
+    chipBrands.map(b=>`<button class="pc-chip ${pcBrand===b?'active':''}" data-b="${esc(b)}">${esc(b)} <span class="cnt">${brandCounts[b]}</span></button>`).join('');
+  document.getElementById('pcount').textContent = pc.length ? tpl(L.cnt_price,{N:pc.length}) : '';
+  // 按 SKU 分组为连续块（pcAll 已按 SKU 分组排序，过滤后同 SKU 仍连续）
+  const groups=[];
+  pc.forEach(c=>{
+    if(!groups.length || groups[groups.length-1].sku!==c.sku) groups.push({sku:c.sku,first:c,rows:[]});
+    groups[groups.length-1].rows.push(c);
+  });
+  document.getElementById('priceChangeBox').innerHTML = pc.length
+   ? `<table><thead><tr><th>${L.th_product} / SKU</th><th>${L.th_date}</th><th class="num">${L.th_price}</th><th class="num">${L.th_prev}</th><th class="num">${L.th_delta}</th></tr></thead><tbody>`+
+     groups.map(g=>g.rows.map((c,i)=>`<tr>${i===0?`<td rowspan="${g.rows.length}" class="sku-merged"><a href="${esc(g.first.url)}" target="_blank">${esc(g.first.name)}</a><div class="sku muted">${esc(g.first.brand)} · SKU ${esc(g.first.sku)}</div>${g.rows.length>1?`<div class="chg-n">${g.rows.length} 次变动</div>`:''}</td>`:''}
+       <td class="nowrap muted">${esc(c.date)}</td>
+       <td class="num">${copUsd(c.new_price)}</td>
+       <td class="num prev">${copUsd(c.old_price)}</td>
+       <td class="num delta ${c.direction}">${c.delta>0?'+':'-'}${cop(Math.abs(c.delta))} (${c.delta>0?'+':'-'}${Math.abs(c.pct).toFixed(1)}%)${usd(Math.abs(c.delta))?`<div class="usd">${c.delta>0?'+':'-'}${usd(Math.abs(c.delta))}</div>`:''}</td></tr>`).join('')).join('')+
+     '</tbody></table><div style="padding:0 14px 10px;font-size:11px;color:var(--muted)">'+L.pc_hint+'</div>'
+   : '<div class="empty">'+tpl(L.empty_price,{D:D.top_window})+'</div>';
+}
+renderPriceChanges();
+document.getElementById('pcFilter').addEventListener('click',e=>{
+  const b=e.target.closest('.pc-chip'); if(!b)return;
+  pcBrand=b.dataset.b;
+  renderPriceChanges();
 });
-document.getElementById('priceChangeBox').innerHTML = pc.length
- ? `<table><thead><tr><th>${L.th_product} / SKU</th><th>${L.th_date}</th><th class="num">${L.th_price}</th><th class="num">${L.th_prev}</th><th class="num">${L.th_delta}</th></tr></thead><tbody>`+
-   groups.map(g=>g.rows.map((c,i)=>`<tr>${i===0?`<td rowspan="${g.rows.length}" class="sku-merged"><a href="${esc(g.first.url)}" target="_blank">${esc(g.first.name)}</a><div class="sku muted">${esc(g.first.brand)} · SKU ${esc(g.first.sku)}</div>${g.rows.length>1?`<div class="chg-n">${g.rows.length} 次变动</div>`:''}</td>`:''}
-     <td class="nowrap muted">${esc(c.date)}</td>
-     <td class="num">${copUsd(c.new_price)}</td>
-     <td class="num prev">${copUsd(c.old_price)}</td>
-     <td class="num delta ${c.direction}">${c.delta>0?'+':'-'}${cop(Math.abs(c.delta))} (${c.delta>0?'+':'-'}${Math.abs(c.pct).toFixed(1)}%)${usd(Math.abs(c.delta))?`<div class="usd">${c.delta>0?'+':'-'}${usd(Math.abs(c.delta))}</div>`:''}</td></tr>`).join('')).join('')+
-   '</tbody></table><div style="padding:0 14px 10px;font-size:11px;color:var(--muted)">'+L.pc_hint+'</div>'
- : '<div class="empty">'+tpl(L.empty_price,{D:D.top_window})+'</div>';
 
 // ---- 顶部：近 7 天上新 / 下架 ----
 const adds=D.top_add, rems=D.top_rem;
