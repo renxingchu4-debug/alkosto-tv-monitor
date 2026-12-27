@@ -405,7 +405,10 @@ def cmd_run(cfg, date_str=None, with_ads=True):
     hits = fetch_products(cfg)
     catalog = normalize(hits, cfg)
     snaps = list_snapshots()
-    prev = load_snapshot(snaps[-1]) if snaps else None
+    # Compare against the most recent snapshot strictly BEFORE date_str.
+    # This keeps repeated runs on the same day idempotent (always vs previous day).
+    prev_files = [f for f in snaps if f[:-5] < date_str]
+    prev = load_snapshot(prev_files[-1]) if prev_files else None
     curr = {"date": date_str, "captured_at": datetime.now(timezone.utc).isoformat(),
             "count": len(catalog), "products": catalog}
     path = save_snapshot(catalog, date_str)
@@ -417,11 +420,11 @@ def cmd_run(cfg, date_str=None, with_ads=True):
             page_url = cfg["site_url"].rstrip("/") + "/tv-video/televisores/c/BI_120_ALKOS"
             ad_list = ads_mod.fetch_ads(page_url)
             ads_mod.save_ads(ad_list, date_str)
-            ad_snaps = ads_mod.list_ad_snapshots()
+            ad_prev = [f for f in ads_mod.list_ad_snapshots() if f[:-5] < date_str]
             ad_diff = None
-            if len(ad_snaps) >= 2:
-                ad_diff = ads_mod.diff_ads(ads_mod.load_ads(ad_snaps[-2]),
-                                           ads_mod.load_ads(ad_snaps[-1]))
+            if ad_prev:
+                ad_diff = ads_mod.diff_ads(ads_mod.load_ads(ad_prev[-1]),
+                                           ads_mod.load_ads(f"{date_str}.json"))
             ad_info = {
                 "count": len(ad_list),
                 "brands": sorted({a["brand"] for a in ad_list if a["brand"]}),
@@ -440,7 +443,7 @@ def cmd_run(cfg, date_str=None, with_ads=True):
         changes = diff_catalogs(prev, curr, cfg.get("min_price_change_pct", 0.0))
         result = {
             "mode": "diff", "date": date_str, "snapshot": os.path.basename(path),
-            "prev_snapshot": snaps[-1], "changes": changes,
+            "prev_snapshot": prev_files[-1], "changes": changes,
             "has_changes": has_changes(changes), "ads": ad_info,
         }
     return result

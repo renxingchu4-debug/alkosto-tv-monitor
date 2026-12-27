@@ -2,8 +2,13 @@ name: Alkosto TV daily monitor
 
 on:
   schedule:
+    # Multiple daily triggers as a safeguard: GitHub free-tier scheduled
+    # workflows can be delayed or skipped. Each run overwrites the same-day
+    # snapshot, so repeated runs are idempotent (diff is always vs previous day).
     # 13:00 UTC = 09:00 Colombia (UTC-5) / 08:00 in GMT-4
     - cron: '0 13 * * *'
+    - cron: '30 16 * * *'
+    - cron: '0 20 * * *'
   workflow_dispatch:  # allow manual run from GitHub Actions tab
 
 permissions:
