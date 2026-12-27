@@ -88,6 +88,17 @@ I18N = {
         "lang_label": "语言 / Idioma",
         "ads_filter_note": "当前按 <b>__B__</b> 筛选",
         "ads_empty_brand": "该品牌当前无广告位投放",
+        "sec_daily": "近 __D__ 天变动汇总（__DATE__ · 全品牌）",
+        "sec_daily_hint": "仅展示最近 __D__ 天，更早变动归入月度复盘",
+        "empty_price": "近 __D__ 天无价格变动",
+        "empty_listing": "近 __D__ 天无上新或下架",
+        "th_date": "日期",
+        "sec_month": "月度复盘（近 __DM__ 天）",
+        "month_hint": "按天汇总 · 点击某天展开明细",
+        "m_date": "日期", "m_price": "价格变动", "m_up": "涨价", "m_down": "降价",
+        "m_add": "上新", "m_rem": "下架", "m_brands": "涉及品牌", "m_detail": "明细",
+        "m_empty": "暂无月度复盘数据（累积快照后自动生成）",
+        "m_expand": "展开", "m_collapse": "收起",
     },
     "es": {
         "title": "Panel de Inteligencia Competitiva de TV — Alkosto",
@@ -148,8 +159,23 @@ I18N = {
         "lang_label": "语言 / Idioma",
         "ads_filter_note": "Filtrado por <b>__B__</b>",
         "ads_empty_brand": "Esta marca no tiene anuncios actualmente",
+        "sec_daily": "Cambios de los últimos __D__ días (__DATE__ · todas las marcas)",
+        "sec_daily_hint": "Solo últimos __D__ días; cambios anteriores van al resumen mensual",
+        "empty_price": "Sin cambios de precio en los últimos __D__ días",
+        "empty_listing": "Sin altas ni bajas en los últimos __D__ días",
+        "th_date": "Fecha",
+        "sec_month": "Resumen mensual (últimos __DM__ días)",
+        "month_hint": "Agrupado por día · clic en un día para ver detalle",
+        "m_date": "Fecha", "m_price": "Cambios de precio", "m_up": "Alzas", "m_down": "Bajas",
+        "m_add": "Nuevos", "m_rem": "Retirados", "m_brands": "Marcas", "m_detail": "Detalle",
+        "m_empty": "Sin datos mensuales aún (se acumula con las instantáneas diarias)",
+        "m_expand": "Ver", "m_collapse": "Ocultar",
     },
 }
+
+
+TOP_WINDOW_DAYS = 7     # changes shown at top roll off after 7 days
+MONTH_WINDOW_DAYS = 30  # monthly review table covers last 30 days
 
 
 def build_data(cfg):
@@ -168,8 +194,53 @@ def build_data(cfg):
         additions = d["additions"]
         removals = d["removals"]
 
+    # Rebuild a per-day change ledger from every consecutive snapshot pair.
+    # This accumulates naturally as the daily job commits new snapshots.
+    daily = []
+    for i in range(1, len(snaps)):
+        a = M.load_snapshot(snaps[i - 1])
+        b = M.load_snapshot(snaps[i])
+        dd = M.diff_catalogs(a, b, cfg.get("min_price_change_pct", 0.0))
+        daily.append({
+            "date": b["date"],
+            "price_changes": dd["price_changes"],
+            "additions": dd["additions"],
+            "removals": dd["removals"],
+            "up": sum(1 for c in dd["price_changes"] if c["direction"] == "up"),
+            "down": sum(1 for c in dd["price_changes"] if c["direction"] == "down"),
+        })
+
+    def window_days(days):
+        if not daily:
+            return []
+        last = datetime.strptime(daily[-1]["date"], "%Y-%m-%d")
+        cutoff = last - timedelta(days=days - 1)
+        return [x for x in daily if datetime.strptime(x["date"], "%Y-%m-%d") >= cutoff]
+
+    top_daily = window_days(TOP_WINDOW_DAYS)
+    month_daily = window_days(MONTH_WINDOW_DAYS)
+
+    # Top: merge last-7-day changes, tag each with its date, newest price per SKU.
+    def merge_changes(days_list, key):
+        latest = {}
+        for day in days_list:
+            for item in day[key]:
+                rec = dict(item)
+                rec["date"] = day["date"]
+                latest[item["sku"]] = rec
+        return sorted(latest.values(), key=lambda x: x["date"], reverse=True)
+
+    top_price = merge_changes(top_daily, "price_changes")
+    top_add = merge_changes(top_daily, "additions")
+    top_rem = merge_changes(top_daily, "removals")
+    # A SKU both added and removed within the window is not a net listing change
+    add_skus = {x["sku"] for x in top_add}
+    rem_skus = {x["sku"] for x in top_rem}
+    top_add = [x for x in top_add if x["sku"] not in rem_skus]
+    top_rem = [x for x in top_rem if x["sku"] not in add_skus]
+
     change_map = {c["sku"]: c for c in price_changes}
-    add_skus = {a["sku"] for a in additions}
+    add_skus_now = {a["sku"] for a in additions}
     cutoff = (datetime.now() - timedelta(days=NEW_DAYS)).strftime("%Y-%m-%d")
 
     rows = []
@@ -181,7 +252,7 @@ def build_data(cfg):
         q["pct"] = ch["pct"] if ch else None
         q["direction"] = ch["direction"] if ch else None
         q["is_price_change"] = bool(ch)
-        q["is_new_snapshot"] = sku in add_skus
+        q["is_new_snapshot"] = sku in add_skus_now
         cd = p.get("created_date") or ""
         q["is_new_launch"] = bool(cd and cd >= cutoff)
         rows.append(q)
@@ -197,6 +268,9 @@ def build_data(cfg):
         "rows": rows, "price_changes": price_changes, "additions": additions,
         "removals": removals, "curr_ads": curr_ads, "ad_diff": ad_diff,
         "ad_snapshot_count": len(ad_snaps), "new_days": NEW_DAYS,
+        "top_price": top_price, "top_add": top_add, "top_rem": top_rem,
+        "top_window": TOP_WINDOW_DAYS, "month_window": MONTH_WINDOW_DAYS,
+        "month_daily": month_daily,
     }
 
 
@@ -285,6 +359,17 @@ input[type=search]:focus,select:focus{border-color:var(--accent)}
 .adcard .creative{color:var(--muted);font-size:11px;margin-top:3px;line-height:1.35}
 .adcard .adid{color:#9ca3af;font-size:10px;margin-top:5px}
 .adbrand-pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#f3e8ff;color:#7c3aed;font-size:12px;font-weight:500;margin:3px}
+.mrow{cursor:pointer}
+.mrow:hover td{background:#fafbff}
+.mdetail td{background:#fbfcfe;padding:10px 14px}
+.mtag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;font-weight:500;margin-right:4px}
+.mtag.up{background:#fee2e2;color:#dc2626}
+.mtag.down{background:#dcfce7;color:#16a34a}
+.mtag.add{background:#dcfce7;color:#16a34a}
+.mtag.rem{background:#fee2e2;color:#dc2626}
+.mlist{font-size:11px;line-height:1.7;color:var(--ink)}
+.mlist a{color:var(--ink);text-decoration:none}
+.mlist a:hover{color:var(--accent)}
 </style></head><body>
 <div class="wrap">
 <header>
@@ -296,12 +381,15 @@ __LANG_SWITCH__
 </div>
 </header>
 
-<div class="sec-title" style="margin-top:4px"><span class="dot" style="background:var(--up)"></span>__T_sec_daily__<span class="small">__T_vs__</span></div>
+<div class="sec-title" style="margin-top:4px"><span class="dot" style="background:var(--up)"></span>__T_sec_daily__<span class="small">__T_sec_daily_hint__</span></div>
 <div class="topgrid">
   <div class="panel"><h2>__T_price_changes__ <span class="hint" id="pcount"></span></h2><div id="priceChangeBox" style="overflow-x:auto"></div></div>
   <div class="panel"><h2>__T_listing__ <span class="hint" id="lcount"></span></h2><div id="listingBox" style="overflow-x:auto"></div></div>
 </div>
 <div class="note" id="baselinenote"></div>
+
+<div class="sec-title"><span class="dot" style="background:var(--amber)"></span>__T_sec_month__<span class="small">__T_month_hint__</span></div>
+<div class="panel"><div id="monthBox" style="overflow-x:auto"></div></div>
 
 <div class="sec-title"><span class="dot" style="background:var(--accent)"></span>__T_sec_brands__</div>
 <div class="nav" id="brandnav">__BRAND_NAV__</div>
@@ -370,32 +458,61 @@ function pie(dist, total, colorFn, labelFn){
   return `<div class="pie-box">${svg}<div class="pie-legend">${legend}</div></div>`;
 }
 
-// ---- 顶部：当日价格变动 ----
-const pc=D.price_changes;
+// ---- 顶部：近 7 天价格变动（每条带日期）----
+const pc=D.top_price;
 document.getElementById('pcount').textContent = pc.length ? tpl(L.cnt_price,{N:pc.length}) : '';
 document.getElementById('priceChangeBox').innerHTML = pc.length
- ? `<table><thead><tr><th>${L.th_product}</th><th>${L.th_size}</th><th class="num">${L.th_price}</th><th class="num">${L.th_delta}</th></tr></thead><tbody>`+
-   pc.map(c=>`<tr><td><a href="${esc(c.url)}" target="_blank">${esc(c.name)}</a><div class="sku muted">${esc(c.brand)} · SKU ${esc(c.sku)}</div></td>
-     <td class="num">—</td>
+ ? `<table><thead><tr><th>${L.th_date}</th><th>${L.th_product}</th><th class="num">${L.th_price}</th><th class="num">${L.th_delta}</th></tr></thead><tbody>`+
+   pc.map(c=>`<tr><td class="nowrap muted">${esc(c.date)}</td>
+     <td><a href="${esc(c.url)}" target="_blank">${esc(c.name)}</a><div class="sku muted">${esc(c.brand)} · SKU ${esc(c.sku)}</div></td>
      <td class="num prev">${cop(c.old_price)}</td><td class="num price">${cop(c.new_price)}</td>
      <td class="num delta ${c.direction}">${c.delta>0?'+':'-'}${cop(Math.abs(c.delta))} (${c.delta>0?'+':'-'}${Math.abs(c.pct).toFixed(1)}%)</td></tr>`).join('')+
    '</tbody></table>'
- : '<div class="empty">'+L.empty_price+'</div>';
+ : '<div class="empty">'+tpl(L.empty_price,{D:D.top_window})+'</div>';
 
-// ---- 顶部：当日上新 / 下架 ----
-const adds=D.additions, rems=D.removals;
+// ---- 顶部：近 7 天上新 / 下架 ----
+const adds=D.top_add, rems=D.top_rem;
 document.getElementById('lcount').textContent = (adds.length+rems.length) ? tpl(L.cnt_listing,{A:adds.length,R:rems.length}) : '';
 const listingRows = [
   ...adds.map(r=>({r,type:L.badge_add,cls:'b-add'})),
   ...rems.map(r=>({r,type:L.badge_rem,cls:'b-rem'}))
 ];
 document.getElementById('listingBox').innerHTML = listingRows.length
- ? `<table><thead><tr><th></th><th>${L.th_product}</th><th class="num">${L.th_price}</th></tr></thead><tbody>`+
-   listingRows.map(({r,type,cls})=>`<tr><td><span class="badge ${cls}">${type}</span></td>
+ ? `<table><thead><tr><th>${L.th_date}</th><th></th><th>${L.th_product}</th><th class="num">${L.th_price}</th></tr></thead><tbody>`+
+   listingRows.map(({r,type,cls})=>`<tr><td class="nowrap muted">${esc(r.date)}</td><td><span class="badge ${cls}">${type}</span></td>
      <td><a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a><div class="sku muted">${esc(r.brand)} · SKU ${esc(r.sku)}</div></td>
      <td class="num price">${cop(r.price)}</td></tr>`).join('')+
    '</tbody></table>'
- : '<div class="empty">'+L.empty_listing+'</div>';
+ : '<div class="empty">'+tpl(L.empty_listing,{D:D.top_window})+'</div>';
+
+// ---- 月度复盘：按天汇总，可展开明细 ----
+function renderMonth(){
+  const days=D.month_daily;
+  if(!days.length){ document.getElementById('monthBox').innerHTML='<div class="empty">'+L.m_empty+'</div>'; return; }
+  const rowsHtml = [...days].reverse().map((d,i)=>{
+    const brands=[...new Set([...d.price_changes,...d.additions,...d.removals].map(x=>x.brand).filter(Boolean))].sort();
+    const detail = `
+      ${d.price_changes.map(c=>`<div><span class="mtag ${c.direction}">${c.direction==='up'?'+':'-'}${Math.abs(c.pct).toFixed(1)}%</span><a href="${esc(c.url)}" target="_blank">${esc(c.name)}</a> <span class="muted">${cop(c.old_price)} → ${cop(c.new_price)}</span></div>`).join('')}
+      ${d.additions.map(r=>`<div><span class="mtag add">${L.badge_add}</span><a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a> <span class="muted">${cop(r.price)}</span></div>`).join('')}
+      ${d.removals.map(r=>`<div><span class="mtag rem">${L.badge_rem}</span><a href="${esc(r.url)}" target="_blank">${esc(r.name)}</a> <span class="muted">${cop(r.price)}</span></div>`).join('')}` || '<div class="muted">—</div>';
+    return `<tr class="mrow" data-day="${i}"><td class="nowrap"><b>${esc(d.date)}</b></td>
+      <td class="num"><b>${d.price_changes.length}</b></td>
+      <td class="num delta up">${d.up}</td><td class="num delta down">${d.down}</td>
+      <td class="num">${d.additions.length}</td><td class="num">${d.removals.length}</td>
+      <td>${brands.map(b=>`<span class="adbrand-pill" style="font-size:10px;padding:2px 7px">${esc(b)}</span>`).join('')||'—'}</td>
+      <td class="nowrap muted">${L.m_expand} ▸</td></tr>
+      <tr class="mdetail" id="md-${i}" style="display:none"><td colspan="8"><div class="mlist">${detail}</div></td></tr>`;
+  }).join('');
+  document.getElementById('monthBox').innerHTML=
+    '<table><thead><tr><th>'+L.m_date+'</th><th class="num">'+L.m_price+'</th><th class="num">'+L.m_up+'</th><th class="num">'+L.m_down+'</th><th class="num">'+L.m_add+'</th><th class="num">'+L.m_rem+'</th><th>'+L.m_brands+'</th><th>'+L.m_detail+'</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>';
+  document.querySelectorAll('.mrow').forEach(tr=>tr.addEventListener('click',()=>{
+    const dt=document.getElementById('md-'+tr.dataset.day);
+    const open=dt.style.display!=='none';
+    dt.style.display=open?'none':'table-row';
+    tr.querySelector('td:last-child').textContent=open?(L.m_expand+' ▸'):(L.m_collapse+' ▾');
+  }));
+}
+renderMonth();
 
 // ---- 按品牌栏目：先 SKU 表，后饼图；受品牌筛选联动 ----
 function renderBrands(){
@@ -547,6 +664,10 @@ def render(data, lang="zh"):
         "new_days": data["new_days"], "currency_symbol": cfg["currency_symbol"],
         "date": data["date"], "prev_date": data["prev_date"],
         "snapshot_count": data["snapshot_count"], "ad_snapshot_count": data["ad_snapshot_count"],
+        "top_price": data["top_price"], "top_add": data["top_add"], "top_rem": data["top_rem"],
+        "top_window": data["top_window"], "month_window": data["month_window"],
+        "month_daily": [{**d, "price_changes": d["price_changes"], "additions": d["additions"], "removals": d["removals"]}
+                        for d in data["month_daily"]],
     }
     payload_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     brand_nav = (
@@ -581,6 +702,8 @@ def render(data, lang="zh"):
             .replace("__DATE__", str(data["date"]))
             .replace("__PREV__", str(data["prev_date"] or t["base"]))
             .replace("__N__", str(len(rows)))
+            .replace("__D__", str(data["top_window"]))
+            .replace("__DM__", str(data["month_window"]))
             .replace("__BRAND_NAV__", brand_nav)
             .replace("__LANG__", "zh-CN" if lang == "zh" else "es"))
 
