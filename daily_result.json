@@ -549,6 +549,30 @@
         "refurbished": false
       },
       {
+        "sku": "8806096680414",
+        "name": "TV LG 65\" Pulgadas 165 cm OLED65B6PSA 4K-UHD OLED Smart TV con IA",
+        "brand": "LG",
+        "size_in": 65,
+        "tech": "OLED",
+        "resolution": "4K-UHD",
+        "hz": null,
+        "tier": "Alta",
+        "os": "Web OS",
+        "price": 6499900.0,
+        "list_price": 11999900.0,
+        "in_stock": true,
+        "stock_level": 1,
+        "url": "https://www.alkosto.com/tv-lg-65-pulgadas-165-cm-oled65b6psa-4k-uhd-oled-smart-tv/p/8806096680414",
+        "image": "https://cdn.dam.alkosto.com/products/8806096680414/8806096680414-001.webp/tv-lg-65-pulgadas-165-cm-oled65b6psa-4k-uhd-oled-smart-tv-con-ia?w=310",
+        "created_date": "2026-04-16",
+        "created_ts": 1776320001,
+        "reviews": 4,
+        "rating": 5.0,
+        "heat_score": 682341760000.0,
+        "updated": "",
+        "refurbished": false
+      },
+      {
         "sku": "8806096700631",
         "name": "TV LG 65\" Pulgadas 165 cm OLED65G6PSA 4K-UHD OLED Smart TV con IA",
         "brand": "LG",
@@ -617,6 +641,30 @@
         "reviews": 0,
         "rating": 0.0,
         "heat_score": null,
+        "updated": "",
+        "refurbished": true
+      },
+      {
+        "sku": "98806096729786",
+        "name": "TV Reacondicionado LG 55\" Pulgadas 139 Cm 55QNED80BSG 4K-UHD QNED Mini LED Smart TV WebOS con IA",
+        "brand": "LG",
+        "size_in": 55,
+        "tech": "Mini LED",
+        "resolution": "4K-UHD",
+        "hz": null,
+        "tier": "Media",
+        "os": "Web OS",
+        "price": 1619990.0,
+        "list_price": 3799900.0,
+        "in_stock": true,
+        "stock_level": 1,
+        "url": "https://www.alkosto.com/tv-reacondicionado-lg-55-pulgadas-139-cm-55qned80bsg-4k/p/98806096729786",
+        "image": "https://cdn.dam.alkosto.com/products/98806096729786/98806096729786-001.webp/tv-reacondicionado-lg-55-pulgadas-139-cm-55qned80bsg-4k-uhd-qned-mini-led-smart-tv-webos-con-ia?w=310",
+        "created_date": "2026-10-15",
+        "created_ts": 1792120549,
+        "reviews": 0,
+        "rating": 0.0,
+        "heat_score": 28067060000.0,
         "updated": "",
         "refurbished": true
       },
@@ -745,10 +793,10 @@
     "summary": {
       "price_changes": 25,
       "additions": 5,
-      "removals": 14,
+      "removals": 16,
       "restocks": 0,
       "prev_count": 212,
-      "curr_count": 203
+      "curr_count": 201
     }
   },
   "has_changes": true,
@@ -768,11 +816,11 @@
       "dropped_brands": [],
       "new_creatives": [
         {
-          "ad_id": "1104168391",
-          "creative": "En Alkosto cada compra que realizas en tienda e internet, te permite participar en nuestro plan de fidelidad por un bono de la mitad de tu compra. Esta es nuestra forma de agradecer tu preferencia y lealtad.",
+          "ad_id": "1104168467",
+          "creative": "Env&iacute;o Gratis Por todas tus compras en Colombia a m&aacute;s de 900 municipios",
           "brand": "",
           "landing": "",
-          "image": "https://s.zkcdn.net/Advertisers/9b584b0baf214ba29d795495d7c58ac4.gif"
+          "image": "https://s.zkcdn.net/Advertisers/e8fe440ae1f840f1bae99c1232ac5d05.gif"
         }
       ],
       "dropped_creatives": [
