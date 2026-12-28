@@ -254,56 +254,5 @@
     }
   },
   "has_changes": true,
-  "ads": {
-    "count": 9,
-    "brands": [
-      "CHALLENGER",
-      "HYUNDAI",
-      "KALLEY",
-      "LG",
-      "PANASONIC",
-      "SAMSUNG",
-      "TCL"
-    ],
-    "diff": {
-      "new_brands": [],
-      "dropped_brands": [],
-      "new_creatives": [
-        {
-          "ad_id": "1104168391",
-          "creative": "En Alkosto cada compra que realizas en tienda e internet, te permite participar en nuestro plan de fidelidad por un bono de la mitad de tu compra. Esta es nuestra forma de agradecer tu preferencia y lealtad.",
-          "brand": "",
-          "landing": "",
-          "image": "https://s.zkcdn.net/Advertisers/9b584b0baf214ba29d795495d7c58ac4.gif"
-        }
-      ],
-      "dropped_creatives": [
-        {
-          "ad_id": "1104168467",
-          "creative": "Env&iacute;o Gratis Por todas tus compras en Colombia a m&aacute;s de 900 municipios",
-          "brand": "",
-          "landing": "",
-          "image": "https://s.zkcdn.net/Advertisers/e8fe440ae1f840f1bae99c1232ac5d05.gif"
-        }
-      ],
-      "prev_brands": [
-        "CHALLENGER",
-        "HYUNDAI",
-        "KALLEY",
-        "LG",
-        "PANASONIC",
-        "SAMSUNG",
-        "TCL"
-      ],
-      "curr_brands": [
-        "CHALLENGER",
-        "HYUNDAI",
-        "KALLEY",
-        "LG",
-        "PANASONIC",
-        "SAMSUNG",
-        "TCL"
-      ]
-    }
-  }
+  "ads": null
 }
