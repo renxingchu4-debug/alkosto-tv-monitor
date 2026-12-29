@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "captured_at": "2026-12-29T20:32:55.950336",
+  "captured_at": "2026-12-29T22:19:23.940314",
   "count": 9,
   "ad_brands": [
     "CHALLENGER",
@@ -12,6 +12,13 @@
     "TCL"
   ],
   "ads": [
+    {
+      "ad_id": "1130492768",
+      "creative": "Compra TV LG 58\" 58NU850BPSD NANO 4K LED +",
+      "brand": "LG",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/4d7c4f32f6dc4f8bb5ef5cab5cd897d5.webp"
+    },
     {
       "ad_id": "1130492769",
       "creative": "Compra TV TCL 65\" 4K QLED",
@@ -25,13 +32,6 @@
       "brand": "KALLEY",
       "landing": "",
       "image": "https://s.zkcdn.net/Advertisers/96433734d8334ed7808f6ee9961d5f0b.webp"
-    },
-    {
-      "ad_id": "1130492768",
-      "creative": "Compra TV LG 58\" 58NU850BPSD NANO 4K LED +",
-      "brand": "LG",
-      "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/4d7c4f32f6dc4f8bb5ef5cab5cd897d5.webp"
     },
     {
       "ad_id": "1130492775",

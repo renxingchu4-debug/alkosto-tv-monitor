@@ -241,27 +241,27 @@
         "refurbished": false
       },
       {
-        "sku": "8806096940617",
-        "name": "TV LG 55\" Pulgadas 139 Cm 55QNED70BSA 4K-UHD QNED Mini LED Smart TV WebOS con IA + Barra de sonido LG S20A de 50 Watts",
-        "brand": "LG",
+        "sku": "7705946479714",
+        "name": "TV KALLEY 55\" Pulgadas 139 cm 55GQ405 4K-UHD QLED Smart TV Google",
+        "brand": "KALLEY",
         "size_in": 55,
-        "tech": "Mini LED",
+        "tech": "QLED",
         "resolution": "4K-UHD",
-        "hz": null,
-        "tier": "Media",
-        "os": "Web OS",
-        "price": 2099900.0,
-        "list_price": 4799800.0,
+        "hz": 120,
+        "tier": "Media Alta",
+        "os": "Google TV",
+        "price": 1499900.0,
+        "list_price": 3599900.0,
         "in_stock": true,
         "stock_level": 1,
-        "url": "https://www.alkosto.com/tv-lg-55-pulgadas-139-cm-55qned70bsa-4k-uhd-qned-mini-led/p/8806096940617",
-        "image": "https://cdn.dam.alkosto.com/products/8806096940617/8806096940617-001.webp/tv-lg-55-pulgadas-139-cm-55qned70bsa-4k-uhd-qned-mini-led-smart-tv-webos-con-ia-barra-sonido-lg-s20a-50-watts?w=310",
-        "created_date": "2026-05-07",
-        "created_ts": 1778134327,
+        "url": "https://www.alkosto.com/tv-kalley-55-pulgadas-139-cm-55gq405-4k-uhd-qled-smart-tv/p/7705946479714",
+        "image": "https://cdn.dam.alkosto.com/products/7705946479714/7705946479714-001.webp/tv-kalley-55-pulgadas-139-cm-55gq405-4k-uhd-qled-smart-tv-google?w=310",
+        "created_date": "2025-04-02",
+        "created_ts": 1743604461,
         "reviews": 89,
-        "rating": 4.8652,
-        "heat_score": 4649148600000.0,
-        "updated": "2026-12-29T15:28:20.799077691",
+        "rating": 4.7865,
+        "heat_score": 5124510440000.0,
+        "updated": "2026-12-29T16:41:47.951362655",
         "refurbished": false
       },
       {
@@ -285,7 +285,7 @@
         "reviews": 1,
         "rating": 5.0,
         "heat_score": null,
-        "updated": "2026-12-29T15:28:20.799055640",
+        "updated": "2026-12-29T16:01:19.130892396",
         "refurbished": false
       },
       {
@@ -381,7 +381,7 @@
         "reviews": 37,
         "rating": 4.7568,
         "heat_score": -23107560000.0,
-        "updated": "2026-12-29T14:18:30.704459905",
+        "updated": "2026-12-29T16:03:41.729793866",
         "refurbished": false
       },
       {
@@ -397,7 +397,7 @@
         "price": 2399900.0,
         "list_price": 5999900.0,
         "in_stock": true,
-        "stock_level": 9,
+        "stock_level": 10,
         "url": "https://www.alkosto.com/tv-tcl-55-pulgadas-139-cm-55c6k-4k-uhd-qd-mini-led-smart/p/6921732845438",
         "image": "https://cdn.dam.alkosto.com/products/6921732845438/6921732845438-001.webp/tv-tcl-55-pulgadas-139-cm-55c6k-4k-uhd-qd-mini-led-smart-tv-google?w=310",
         "created_date": "2025-04-11",
@@ -405,31 +405,7 @@
         "reviews": 288,
         "rating": 4.8854,
         "heat_score": 5271177710000.0,
-        "updated": "2026-12-29T15:17:39.659822561",
-        "refurbished": false
-      },
-      {
-        "sku": "6937574879531",
-        "name": "TV TCL 65\" Pulgadas 165 cm 65T6C 4K-UHD QLED Smart TV Google",
-        "brand": "TCL",
-        "size_in": 65,
-        "tech": "QLED",
-        "resolution": "4K-UHD",
-        "hz": 120,
-        "tier": "Media",
-        "os": "Google TV",
-        "price": 1999900.0,
-        "list_price": 4999900.0,
-        "in_stock": true,
-        "stock_level": 1,
-        "url": "https://www.alkosto.com/tv-tcl-65-pulgadas-165-cm-65t6c-4k-uhd-qled-smart-tv/p/6937574879531",
-        "image": "https://cdn.dam.alkosto.com/products/6937574879531/6937574879531-001.webp/tv-tcl-65-pulgadas-165-cm-65t6c-4k-uhd-qled-smart-tv-google?w=310",
-        "created_date": "2026-04-08",
-        "created_ts": 1775705488,
-        "reviews": 238,
-        "rating": 4.916,
-        "heat_score": null,
-        "updated": "2026-12-29T14:18:30.704679185",
+        "updated": "2026-12-29T16:42:20.235031345",
         "refurbished": false
       },
       {
@@ -477,7 +453,7 @@
         "reviews": 0,
         "rating": 0.0,
         "heat_score": 27226720000.0,
-        "updated": "",
+        "updated": "2026-12-29T16:01:19.131123076",
         "refurbished": true
       }
     ],
@@ -582,11 +558,11 @@
     "restocks": [],
     "summary": {
       "price_changes": 19,
-      "additions": 11,
+      "additions": 10,
       "removals": 4,
       "restocks": 0,
       "prev_count": 201,
-      "curr_count": 208
+      "curr_count": 207
     }
   },
   "has_changes": true,

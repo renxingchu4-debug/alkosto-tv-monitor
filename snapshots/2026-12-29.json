@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
-  "captured_at": "2026-12-29T20:32:49.360891+00:00",
-  "count": 208,
+  "captured_at": "2026-12-29T22:19:10.732161+00:00",
+  "count": 207,
   "products": {
     "7705946482448": {
       "sku": "7705946482448",
@@ -16,7 +16,7 @@
       "price": 1149900.0,
       "list_price": 1999000.0,
       "in_stock": true,
-      "stock_level": 1059,
+      "stock_level": 1054,
       "url": "https://www.alkosto.com/tv-kalley-50-pulgadas-126-cm-50gq200-fhd-qled-smart-tv/p/7705946482448",
       "image": "https://cdn.dam.alkosto.com/products/7705946482448/7705946482448-001.webp/tv-kalley-50-pulgadas-126-cm-50gq200-fhd-qled-smart-tv-google?w=310",
       "created_date": "2026-10-28",
@@ -24,7 +24,7 @@
       "reviews": 20,
       "rating": 4.6,
       "heat_score": 21816388380000.0,
-      "updated": "2026-12-29T15:17:39.660231205",
+      "updated": "2026-12-29T17:13:39.409548902",
       "refurbished": false
     },
     "7705946474559": {
@@ -40,7 +40,7 @@
       "price": 1699900.0,
       "list_price": 3899900.0,
       "in_stock": true,
-      "stock_level": 3337,
+      "stock_level": 3316,
       "url": "https://www.alkosto.com/tv-kalley-60-pulgadas-1524-cm-60gq400-4k-uhd-qled-smart-tv/p/7705946474559",
       "image": "https://cdn.dam.alkosto.com/products/7705946474559/7705946474559-001.webp/tv-kalley-60-pulgadas-1524-cm-60gq400-4k-uhd-qled-smart-tv-google?w=310",
       "created_date": "2025-08-16",
@@ -48,7 +48,7 @@
       "reviews": 503,
       "rating": 4.841,
       "heat_score": 21650390320000.0,
-      "updated": "2026-12-29T15:17:39.659882002",
+      "updated": "2026-12-29T17:00:17.189449458",
       "refurbished": false
     },
     "6937574810107": {
@@ -64,7 +64,7 @@
       "price": 1249900.0,
       "list_price": 2299900.0,
       "in_stock": true,
-      "stock_level": 99,
+      "stock_level": 98,
       "url": "https://www.alkosto.com/tv-tcl-50-pulgadas-127-cm-50s5k-fhd-qled-smart-tv-google/p/6937574810107",
       "image": "https://cdn.dam.alkosto.com/products/6937574810107/6937574810107-001.webp/tv-tcl-50-pulgadas-127-cm-50s5k-fhd-qled-smart-tv-google?w=310",
       "created_date": "2025-07-10",
@@ -72,7 +72,7 @@
       "reviews": 600,
       "rating": 4.8167,
       "heat_score": 17249826810000.0,
-      "updated": "2026-12-29T15:17:39.659874398",
+      "updated": "2026-12-29T17:00:17.189432927",
       "refurbished": false
     },
     "6937574837555": {
@@ -88,7 +88,7 @@
       "price": 2399900.0,
       "list_price": 5099900.0,
       "in_stock": true,
-      "stock_level": 120,
+      "stock_level": 124,
       "url": "https://www.alkosto.com/tv-tcl-65-pulgadas-165-cm-65p7l-4k-uhd-qled-tv-smart-tv/p/6937574837555",
       "image": "https://cdn.dam.alkosto.com/products/6937574837555/6937574837555-001.webp/tv-tcl-65-pulgadas-165-cm-65p7l-4k-uhd-qled-tv-smart-tv-google?w=310",
       "created_date": "2026-03-12",
@@ -96,7 +96,7 @@
       "reviews": 67,
       "rating": 4.8806,
       "heat_score": 14464092440000.0,
-      "updated": "2026-12-29T15:17:39.660011063",
+      "updated": "2026-12-29T17:00:17.189554114",
       "refurbished": false
     },
     "8806097977766": {
@@ -112,7 +112,7 @@
       "price": 1649900.0,
       "list_price": 2599900.0,
       "in_stock": true,
-      "stock_level": 622,
+      "stock_level": 620,
       "url": "https://www.alkosto.com/tv-samsung-55-pulgadas-1397-cm-55u8000h-4k-uhd-led-crystal/p/8806097977766",
       "image": "https://cdn.dam.alkosto.com/products/8806097977766/8806097977766-001.webp/tv-samsung-55-pulgadas-1397-cm-55u8000h-4k-uhd-led-crystal-smart-tv-con-ia?w=310",
       "created_date": "2026-05-07",
@@ -120,7 +120,7 @@
       "reviews": 57,
       "rating": 4.9298,
       "heat_score": 13706542220000.0,
-      "updated": "2026-12-29T15:06:11.522914458",
+      "updated": "2026-12-29T17:13:39.409454334",
       "refurbished": false
     },
     "7707138000010": {
@@ -136,7 +136,7 @@
       "price": 1019900.0,
       "list_price": 1279900.0,
       "in_stock": true,
-      "stock_level": 1465,
+      "stock_level": 1476,
       "url": "https://www.alkosto.com/tv-hyundai-50-pulgadas-127-cm-hyled5031qr-fhd-qled-smart/p/7707138000010",
       "image": "https://cdn.dam.alkosto.com/products/7707138000010/7707138000010-001.webp/tv-hyundai-50-pulgadas-127-cm-hyled5031qr-fhd-qled-smart-tv-roku?w=310",
       "created_date": "2026-09-16",
@@ -144,7 +144,7 @@
       "reviews": 14,
       "rating": 4.5714,
       "heat_score": 13637895880000.0,
-      "updated": "2026-12-29T15:17:39.660202071",
+      "updated": "2026-12-29T17:13:39.409531098",
       "refurbished": false
     },
     "8806096940624": {
@@ -160,7 +160,7 @@
       "price": 1949900.0,
       "list_price": 4099800.0,
       "in_stock": true,
-      "stock_level": 450,
+      "stock_level": 443,
       "url": "https://www.alkosto.com/tv-lg-58-pulgadas-147-cm-58nu850bpsd-nano-4k-uhd-led-smart/p/8806096940624",
       "image": "https://cdn.dam.alkosto.com/products/8806096940624/8806096940624-001.webp/tv-lg-58-pulgadas-147-cm-58nu850bpsd-nano-4k-uhd-led-smart-tv-con-ia-barra-sonido-lg-s20a-50-watts?w=310",
       "created_date": "2026-07-10",
@@ -168,7 +168,7 @@
       "reviews": 92,
       "rating": 4.9239,
       "heat_score": 13572801370000.0,
-      "updated": "2026-12-29T15:28:20.799115833",
+      "updated": "2026-12-29T17:13:39.409506873",
       "refurbished": false
     },
     "7705191047652": {
@@ -184,7 +184,7 @@
       "price": 1329900.0,
       "list_price": 1479900.0,
       "in_stock": true,
-      "stock_level": 2146,
+      "stock_level": 2137,
       "url": "https://www.alkosto.com/tv-challenger-55-pulgadas-139-cm-55tg2770-4k-uhd-led-smart/p/7705191047652",
       "image": "https://cdn.dam.alkosto.com/products/7705191047652/7705191047652-001.webp/tv-challenger-55-pulgadas-139-cm-55tg2770-4k-uhd-led-smart-tv-google?w=310",
       "created_date": "2026-07-10",
@@ -192,7 +192,7 @@
       "reviews": 37,
       "rating": 4.8378,
       "heat_score": 12673616020000.0,
-      "updated": "2026-12-29T15:17:39.660111221",
+      "updated": "2026-12-29T16:41:47.951697837",
       "refurbished": false
     },
     "8806099320256": {
@@ -208,7 +208,7 @@
       "price": 1999900.0,
       "list_price": 3599900.0,
       "in_stock": true,
-      "stock_level": 1933,
+      "stock_level": 1926,
       "url": "https://www.alkosto.com/tv-samsung-55-pulgadas-1397-cm-55m75h-4k-uhd-mini-led/p/8806099320256",
       "image": "https://cdn.dam.alkosto.com/products/8806099320256/8806099320256-001.webp/tv-samsung-55-pulgadas-1397-cm-55m75h-4k-uhd-mini-led-smart-tv-con-ia-barra-sonido-samsung-hw-b400f-zl?w=310",
       "created_date": "2026-04-16",
@@ -216,7 +216,7 @@
       "reviews": 72,
       "rating": 4.8472,
       "heat_score": 11074996310000.0,
-      "updated": "2026-12-29T15:28:20.799061340",
+      "updated": "2026-12-29T17:13:39.409441541",
       "refurbished": false
     },
     "8806099320263": {
@@ -232,7 +232,7 @@
       "price": 2799900.0,
       "list_price": 5519900.0,
       "in_stock": true,
-      "stock_level": 977,
+      "stock_level": 974,
       "url": "https://www.alkosto.com/tv-samsung-65-pulgadas-1651-cm-65m75h-4k-uhd-mini-led/p/8806099320263",
       "image": "https://cdn.dam.alkosto.com/products/8806099320263/8806099320263-001.webp/tv-samsung-65-pulgadas-1651-cm-65m75h-4k-uhd-mini-led-smart-tv-con-ia-barra-sonido-samsung-hw-b400f-zl?w=310",
       "created_date": "2026-07-11",
@@ -240,7 +240,7 @@
       "reviews": 43,
       "rating": 4.8837,
       "heat_score": 9957340430000.0,
-      "updated": "2026-12-29T15:28:20.799119149",
+      "updated": "2026-12-29T17:13:39.409510119",
       "refurbished": false
     },
     "8806096846483": {
@@ -256,7 +256,7 @@
       "price": 2449900.0,
       "list_price": 4499900.0,
       "in_stock": true,
-      "stock_level": 812,
+      "stock_level": 804,
       "url": "https://www.alkosto.com/tv-lg-70-pulgadas-177-cm-70nu850bpsd-nano-4k-uhd-led-smart/p/8806096846483",
       "image": "https://cdn.dam.alkosto.com/products/8806096846483/8806096846483-001.webp/tv-lg-70-pulgadas-177-cm-70nu850bpsd-nano-4k-uhd-led-smart-tv-con-ia?w=310",
       "created_date": "2026-07-10",
@@ -264,7 +264,7 @@
       "reviews": 72,
       "rating": 4.8472,
       "heat_score": 9803896760000.0,
-      "updated": "2026-12-29T14:55:34.609774138",
+      "updated": "2026-12-29T17:13:39.409505029",
       "refurbished": false
     },
     "7707138006982": {
@@ -280,7 +280,7 @@
       "price": 799900.0,
       "list_price": 1089900.0,
       "in_stock": true,
-      "stock_level": 477,
+      "stock_level": 468,
       "url": "https://www.alkosto.com/tv-hyundai-43-pulgadas-1092cm-hyled4325rim-fhd-led-smart/p/7707138006982",
       "image": "https://cdn.dam.alkosto.com/products/7707138006982/7707138006982-001.webp/tv-hyundai-43-pulgadas-1092cm-hyled4325rim-fhd-led-smart-tv-roku?w=310",
       "created_date": "2025-05-07",
@@ -288,7 +288,7 @@
       "reviews": 64,
       "rating": 4.7656,
       "heat_score": 8304103300000.0,
-      "updated": "2026-12-29T15:17:39.659839422",
+      "updated": "2026-12-29T17:13:39.409295628",
       "refurbished": false
     },
     "7705191046365": {
@@ -304,7 +304,7 @@
       "price": 899900.0,
       "list_price": 979900.0,
       "in_stock": true,
-      "stock_level": 1453,
+      "stock_level": 1445,
       "url": "https://www.alkosto.com/tv-challenger-43-pulgadas-108-cm-43kg90-fhd-led-smart-tv/p/7705191046365",
       "image": "https://cdn.dam.alkosto.com/products/7705191046365/7705191046365-001.webp/tv-challenger-43-pulgadas-108-cm-43kg90-fhd-led-smart-tv-google?w=310",
       "created_date": "2025-11-12",
@@ -312,7 +312,7 @@
       "reviews": 101,
       "rating": 4.8911,
       "heat_score": 8183794810000.0,
-      "updated": "2026-12-29T15:17:39.659944870",
+      "updated": "2026-12-29T17:00:17.189499552",
       "refurbished": false
     },
     "7705946481397": {
@@ -328,7 +328,7 @@
       "price": 849900.0,
       "list_price": 1799000.0,
       "in_stock": true,
-      "stock_level": 9531,
+      "stock_level": 9565,
       "url": "https://www.alkosto.com/tv-kalley-40-pulgadas-1004-cm-40gq200a-fhd-qled-smart-tv/p/7705946481397",
       "image": "https://cdn.dam.alkosto.com/products/7705946481397/7705946481397-001.webp/tv-kalley-40-pulgadas-1004-cm-40gq200a-fhd-qled-smart-tv-google?w=310",
       "created_date": "2026-07-31",
@@ -336,7 +336,7 @@
       "reviews": 13,
       "rating": 4.5385,
       "heat_score": 7063508030000.0,
-      "updated": "2026-12-29T15:17:39.660139443",
+      "updated": "2026-12-29T17:13:39.409514968",
       "refurbished": false
     },
     "8887549912207": {
@@ -352,7 +352,7 @@
       "price": 1399900.0,
       "list_price": 3299900.0,
       "in_stock": true,
-      "stock_level": 2366,
+      "stock_level": 2364,
       "url": "https://www.alkosto.com/tv-panasonic-50-pulgadas-126-cm-50w80cpn-4k-uhd-qled-smart/p/8887549912207",
       "image": "https://cdn.dam.alkosto.com/products/8887549912207/8887549912207-001.webp/tv-panasonic-50-pulgadas-126-cm-50w80cpn-4k-uhd-qled-smart-tv-google-con-ia?w=310",
       "created_date": "2026-04-09",
@@ -360,7 +360,7 @@
       "reviews": 59,
       "rating": 4.8305,
       "heat_score": 6947334820000.0,
-      "updated": "2026-12-29T15:28:20.799048597",
+      "updated": "2026-12-29T17:13:39.409432774",
       "refurbished": false
     },
     "7705946481526": {
@@ -376,7 +376,7 @@
       "price": 1449900.0,
       "list_price": 3199900.0,
       "in_stock": true,
-      "stock_level": 965,
+      "stock_level": 961,
       "url": "https://www.alkosto.com/tv-kalley-55-pulgadas-138-cm-55g315a-4k-uhd-max-led-smart/p/7705946481526",
       "image": "https://cdn.dam.alkosto.com/products/7705946481526/7705946481526-001.webp/tv-kalley-55-pulgadas-138-cm-55g315a-4k-uhd-max-led-smart-tv-google?w=310",
       "created_date": "2026-06-27",
@@ -384,7 +384,7 @@
       "reviews": 26,
       "rating": 4.8077,
       "heat_score": 6775561160000.0,
-      "updated": "2026-12-29T15:17:39.660107423",
+      "updated": "2026-12-29T17:13:39.409494570",
       "refurbished": false
     },
     "7707138059568": {
@@ -400,7 +400,7 @@
       "price": 1469900.0,
       "list_price": 1889900.0,
       "in_stock": true,
-      "stock_level": 1474,
+      "stock_level": 1469,
       "url": "https://www.alkosto.com/tv-hyundai-58-pulgadas-14732-cm-hyled5816qr-4k-uhd-qled/p/7707138059568",
       "image": "https://cdn.dam.alkosto.com/products/7707138059568/7707138059568-001.webp/tv-hyundai-58-pulgadas-14732-cm-hyled5816qr-4k-uhd-qled-smart-tv-roku?w=310",
       "created_date": "2026-04-10",
@@ -408,7 +408,7 @@
       "reviews": 43,
       "rating": 4.7907,
       "heat_score": 6610512130000.0,
-      "updated": "2026-12-29T15:17:39.660030109",
+      "updated": "2026-12-29T17:13:39.409436131",
       "refurbished": false
     },
     "8806096940655": {
@@ -424,7 +424,7 @@
       "price": 2899900.0,
       "list_price": 5899800.0,
       "in_stock": true,
-      "stock_level": 292,
+      "stock_level": 290,
       "url": "https://www.alkosto.com/tv-lg-65-pulgadas-165-cm-65qned70bsa-4k-uhd-qned-mini-led/p/8806096940655",
       "image": "https://cdn.dam.alkosto.com/products/8806096940655/8806096940655-001.webp/tv-lg-65-pulgadas-165-cm-65qned70bsa-4k-uhd-qned-mini-led-smart-tv-webos-con-ia-barra-sonido-lg-s20a-50-watts?w=310",
       "created_date": "2026-06-10",
@@ -432,7 +432,7 @@
       "reviews": 56,
       "rating": 4.9464,
       "heat_score": 6475486890000.0,
-      "updated": "2026-12-29T15:28:20.799107878",
+      "updated": "2026-12-29T17:13:39.409489651",
       "refurbished": false
     },
     "6937574837098": {
@@ -448,7 +448,7 @@
       "price": 2899900.0,
       "list_price": 7199900.0,
       "in_stock": true,
-      "stock_level": 2201,
+      "stock_level": 2202,
       "url": "https://www.alkosto.com/tv-tcl-75-pulgadas-1902-cm-75p7l-4k-uhd-qled-tv-smart-tv/p/6937574837098",
       "image": "https://cdn.dam.alkosto.com/products/6937574837098/6937574837098-001.webp/tv-tcl-75-pulgadas-1902-cm-75p7l-4k-uhd-qled-tv-smart-tv-google?w=310",
       "created_date": "2026-03-12",
@@ -456,7 +456,7 @@
       "reviews": 214,
       "rating": 4.8925,
       "heat_score": 6231716430000.0,
-      "updated": "2026-12-29T15:17:39.660007977",
+      "updated": "2026-12-29T16:42:20.235229248",
       "refurbished": false
     },
     "7705191046389": {
@@ -472,7 +472,7 @@
       "price": 599900.0,
       "list_price": 629900.0,
       "in_stock": true,
-      "stock_level": 2484,
+      "stock_level": 2491,
       "url": "https://www.alkosto.com/tv-challenger-32-pulgadas-80-cm-32kg90-hd-led-smart-tv/p/7705191046389",
       "image": "https://cdn.dam.alkosto.com/products/7705191046389/7705191046389-001.webp/tv-challenger-32-pulgadas-80-cm-32kg90-hd-led-smart-tv-google?w=310",
       "created_date": "2025-11-12",
@@ -480,7 +480,7 @@
       "reviews": 77,
       "rating": 4.7662,
       "heat_score": 6079546420000.0,
-      "updated": "2026-12-29T15:17:39.659944188",
+      "updated": "2026-12-29T17:00:17.189498911",
       "refurbished": false
     },
     "8806097953401": {
@@ -496,7 +496,7 @@
       "price": 2499900.0,
       "list_price": 3899900.0,
       "in_stock": true,
-      "stock_level": 1018,
+      "stock_level": 1019,
       "url": "https://www.alkosto.com/tv-samsung-70-pulgadas-1778-cm-70u8500h-4k-uhd-led-crystal/p/8806097953401",
       "image": "https://cdn.dam.alkosto.com/products/8806097953401/8806097953401-001.webp/tv-samsung-70-pulgadas-1778-cm-70u8500h-4k-uhd-led-crystal-smart-tv-con-ia?w=310",
       "created_date": "2026-04-22",
@@ -504,7 +504,7 @@
       "reviews": 47,
       "rating": 4.9149,
       "heat_score": 5903865960000.0,
-      "updated": "2026-12-29T14:55:34.609708105",
+      "updated": "2026-12-29T16:41:47.951607396",
       "refurbished": false
     },
     "8887549912214": {
@@ -520,7 +520,7 @@
       "price": 1599900.0,
       "list_price": 3799900.0,
       "in_stock": true,
-      "stock_level": 1985,
+      "stock_level": 1979,
       "url": "https://www.alkosto.com/tv-panasonic-55-pulgadas-138-cm-55w80cpn-4k-uhd-qled-smart/p/8887549912214",
       "image": "https://cdn.dam.alkosto.com/products/8887549912214/8887549912214-001.webp/tv-panasonic-55-pulgadas-138-cm-55w80cpn-4k-uhd-qled-smart-tv-google-con-ia?w=310",
       "created_date": "2026-04-09",
@@ -528,7 +528,7 @@
       "reviews": 60,
       "rating": 4.8667,
       "heat_score": 5483103860000.0,
-      "updated": "2026-12-29T15:28:20.799049609",
+      "updated": "2026-12-29T17:13:39.409433696",
       "refurbished": false
     },
     "6921732845438": {
@@ -544,7 +544,7 @@
       "price": 2399900.0,
       "list_price": 5999900.0,
       "in_stock": true,
-      "stock_level": 9,
+      "stock_level": 10,
       "url": "https://www.alkosto.com/tv-tcl-55-pulgadas-139-cm-55c6k-4k-uhd-qd-mini-led-smart/p/6921732845438",
       "image": "https://cdn.dam.alkosto.com/products/6921732845438/6921732845438-001.webp/tv-tcl-55-pulgadas-139-cm-55c6k-4k-uhd-qd-mini-led-smart-tv-google?w=310",
       "created_date": "2025-04-11",
@@ -552,7 +552,7 @@
       "reviews": 288,
       "rating": 4.8854,
       "heat_score": 5271177710000.0,
-      "updated": "2026-12-29T15:17:39.659822561",
+      "updated": "2026-12-29T16:42:20.235031345",
       "refurbished": false
     },
     "7705946481403": {
@@ -568,7 +568,7 @@
       "price": 949900.0,
       "list_price": 1849900.0,
       "in_stock": true,
-      "stock_level": 1287,
+      "stock_level": 1278,
       "url": "https://www.alkosto.com/tv-kalley-43-pulgadas-108-cm-43gq200a-fhd-qled-smart-tv/p/7705946481403",
       "image": "https://cdn.dam.alkosto.com/products/7705946481403/7705946481403-001.webp/tv-kalley-43-pulgadas-108-cm-43gq200a-fhd-qled-smart-tv-google?w=310",
       "created_date": "2026-07-31",
@@ -576,7 +576,31 @@
       "reviews": 42,
       "rating": 4.9048,
       "heat_score": 5226770640000.0,
-      "updated": "2026-12-29T15:17:39.660140205",
+      "updated": "2026-12-29T17:13:39.409515669",
+      "refurbished": false
+    },
+    "7705946479714": {
+      "sku": "7705946479714",
+      "name": "TV KALLEY 55\" Pulgadas 139 cm 55GQ405 4K-UHD QLED Smart TV Google",
+      "brand": "KALLEY",
+      "size_in": 55,
+      "tech": "QLED",
+      "resolution": "4K-UHD",
+      "hz": 120,
+      "tier": "Media Alta",
+      "os": "Google TV",
+      "price": 1499900.0,
+      "list_price": 3599900.0,
+      "in_stock": true,
+      "stock_level": 1,
+      "url": "https://www.alkosto.com/tv-kalley-55-pulgadas-139-cm-55gq405-4k-uhd-qled-smart-tv/p/7705946479714",
+      "image": "https://cdn.dam.alkosto.com/products/7705946479714/7705946479714-001.webp/tv-kalley-55-pulgadas-139-cm-55gq405-4k-uhd-qled-smart-tv-google?w=310",
+      "created_date": "2025-04-02",
+      "created_ts": 1743604461,
+      "reviews": 89,
+      "rating": 4.7865,
+      "heat_score": 5124510440000.0,
+      "updated": "2026-12-29T16:41:47.951362655",
       "refurbished": false
     },
     "6921732899387": {
@@ -592,7 +616,7 @@
       "price": 1399900.0,
       "list_price": 3199900.0,
       "in_stock": true,
-      "stock_level": 2427,
+      "stock_level": 2435,
       "url": "https://www.alkosto.com/tv-tcl-55-pulgadas-139-cm-55v6c-4k-uhd-led-smart-tv-google/p/6921732899387",
       "image": "https://cdn.dam.alkosto.com/products/6921732899387/6921732899387-001.webp/tv-tcl-55-pulgadas-139-cm-55v6c-4k-uhd-led-smart-tv-google?w=310",
       "created_date": "2025-04-03",
@@ -600,7 +624,7 @@
       "reviews": 295,
       "rating": 4.8271,
       "heat_score": 4876325290000.0,
-      "updated": "2026-12-29T15:17:39.659817972",
+      "updated": "2026-12-29T17:00:17.189394255",
       "refurbished": false
     },
     "7707138090561": {
@@ -616,7 +640,7 @@
       "price": 579900.0,
       "list_price": 749900.0,
       "in_stock": true,
-      "stock_level": 790,
+      "stock_level": 814,
       "url": "https://www.alkosto.com/tv-hyundai-32-pulgadas-813-cm-hyled3258qr-hd-qled-smart-tv/p/7707138090561",
       "image": "https://cdn.dam.alkosto.com/products/7707138090561/7707138090561-001.webp/tv-hyundai-32-pulgadas-813-cm-hyled3258qr-hd-qled-smart-tv-roku?w=310",
       "created_date": "2026-04-10",
@@ -624,7 +648,7 @@
       "reviews": 40,
       "rating": 4.775,
       "heat_score": 4856078620000.0,
-      "updated": "2026-12-29T14:55:34.609706753",
+      "updated": "2026-12-29T16:41:47.951605212",
       "refurbished": false
     },
     "7707138016103": {
@@ -640,7 +664,7 @@
       "price": 749900.0,
       "list_price": 869900.0,
       "in_stock": true,
-      "stock_level": 1464,
+      "stock_level": 1456,
       "url": "https://www.alkosto.com/tv-hyundai-40-pulgadas-1016cm-hyled4028qr-fhd-qled-smart/p/7707138016103",
       "image": "https://cdn.dam.alkosto.com/products/7707138016103/7707138016103-001.webp/tv-hyundai-40-pulgadas-1016cm-hyled4028qr-fhd-qled-smart-tv-roku?w=310",
       "created_date": "2026-03-12",
@@ -648,31 +672,7 @@
       "reviews": 24,
       "rating": 4.875,
       "heat_score": 4682783310000.0,
-      "updated": "2026-12-29T15:17:39.660011735",
-      "refurbished": false
-    },
-    "8806096940617": {
-      "sku": "8806096940617",
-      "name": "TV LG 55\" Pulgadas 139 Cm 55QNED70BSA 4K-UHD QNED Mini LED Smart TV WebOS con IA + Barra de sonido LG S20A de 50 Watts",
-      "brand": "LG",
-      "size_in": 55,
-      "tech": "Mini LED",
-      "resolution": "4K-UHD",
-      "hz": null,
-      "tier": "Media",
-      "os": "Web OS",
-      "price": 2099900.0,
-      "list_price": 4799800.0,
-      "in_stock": true,
-      "stock_level": 1,
-      "url": "https://www.alkosto.com/tv-lg-55-pulgadas-139-cm-55qned70bsa-4k-uhd-qned-mini-led/p/8806096940617",
-      "image": "https://cdn.dam.alkosto.com/products/8806096940617/8806096940617-001.webp/tv-lg-55-pulgadas-139-cm-55qned70bsa-4k-uhd-qned-mini-led-smart-tv-webos-con-ia-barra-sonido-lg-s20a-50-watts?w=310",
-      "created_date": "2026-05-07",
-      "created_ts": 1778134327,
-      "reviews": 89,
-      "rating": 4.8652,
-      "heat_score": 4649148600000.0,
-      "updated": "2026-12-29T15:28:20.799077691",
+      "updated": "2026-12-29T17:13:39.409416043",
       "refurbished": false
     },
     "8806096726167": {
@@ -688,7 +688,7 @@
       "price": 2999900.0,
       "list_price": 5899900.0,
       "in_stock": true,
-      "stock_level": 636,
+      "stock_level": 637,
       "url": "https://www.alkosto.com/tv-lg-75-pulgadas-190-cm-75nu855bpsa-nano-4k-uhd-led-smart/p/8806096726167",
       "image": "https://cdn.dam.alkosto.com/products/8806096726167/8806096726167-001.webp/tv-lg-75-pulgadas-190-cm-75nu855bpsa-nano-4k-uhd-led-smart-tv-webos-con-ia?w=310",
       "created_date": "2026-05-16",
@@ -696,7 +696,7 @@
       "reviews": 32,
       "rating": 5.0,
       "heat_score": 4546066390000.0,
-      "updated": "2026-12-29T14:55:34.609740436",
+      "updated": "2026-12-29T17:13:39.409464954",
       "refurbished": false
     },
     "8806097978336": {
@@ -712,7 +712,7 @@
       "price": 2199900.0,
       "list_price": 3399900.0,
       "in_stock": true,
-      "stock_level": 1667,
+      "stock_level": 1664,
       "url": "https://www.alkosto.com/tv-samsung-65-pulgadas-1651-cm-65u8000h-4k-uhd-led-crystal/p/8806097978336",
       "image": "https://cdn.dam.alkosto.com/products/8806097978336/8806097978336-001.webp/tv-samsung-65-pulgadas-1651-cm-65u8000h-4k-uhd-led-crystal-smart-tv-con-ia?w=310",
       "created_date": "2026-05-07",
@@ -720,7 +720,7 @@
       "reviews": 41,
       "rating": 4.9024,
       "heat_score": 4538065070000.0,
-      "updated": "2026-12-29T15:28:20.799076809",
+      "updated": "2026-12-29T17:13:39.409455757",
       "refurbished": false
     },
     "8806096839263": {
@@ -736,7 +736,7 @@
       "price": 1549900.0,
       "list_price": 2699900.0,
       "in_stock": true,
-      "stock_level": 311,
+      "stock_level": 308,
       "url": "https://www.alkosto.com/tv-lg-50-pulgadas-127-cm-50nu800bpsc-nano-4k-uhd-led-smart/p/8806096839263",
       "image": "https://cdn.dam.alkosto.com/products/8806096839263/8806096839263-001.webp/tv-lg-50-pulgadas-127-cm-50nu800bpsc-nano-4k-uhd-led-smart-tv-webos-con-ia?w=310",
       "created_date": "2026-05-07",
@@ -744,7 +744,7 @@
       "reviews": 23,
       "rating": 4.8696,
       "heat_score": 4515544920000.0,
-      "updated": "2026-12-29T15:28:20.799073934",
+      "updated": "2026-12-29T17:00:17.189601001",
       "refurbished": false
     },
     "8806099123215": {
@@ -760,7 +760,7 @@
       "price": 2899900.0,
       "list_price": 4799900.0,
       "in_stock": true,
-      "stock_level": 666,
+      "stock_level": 664,
       "url": "https://www.alkosto.com/tv-samsung-75-pulgadas-1905-cm-75u8500h-4k-uhd-led-crystal/p/8806099123215",
       "image": "https://cdn.dam.alkosto.com/products/8806099123215/8806099123215-001.webp/tv-samsung-75-pulgadas-1905-cm-75u8500h-4k-uhd-led-crystal-smart-tv-con-ia?w=310",
       "created_date": "2026-04-22",
@@ -768,7 +768,7 @@
       "reviews": 34,
       "rating": 4.7941,
       "heat_score": 4131789920000.0,
-      "updated": "2026-12-29T15:28:20.799053676",
+      "updated": "2026-12-29T17:13:39.409437834",
       "refurbished": false
     },
     "8806097960829": {
@@ -784,7 +784,7 @@
       "price": 1649900.0,
       "list_price": 2799900.0,
       "in_stock": true,
-      "stock_level": 237,
+      "stock_level": 232,
       "url": "https://www.alkosto.com/tv-samsung-50-pulgadas-127-cm-50m75h-4k-uhd-mini-led-smart/p/8806097960829",
       "image": "https://cdn.dam.alkosto.com/products/8806097960829/8806097960829-001.webp/tv-samsung-50-pulgadas-127-cm-50m75h-4k-uhd-mini-led-smart-tv-con-ia?w=310",
       "created_date": "2026-04-16",
@@ -792,7 +792,7 @@
       "reviews": 27,
       "rating": 4.7778,
       "heat_score": 3967836970000.0,
-      "updated": "2026-12-29T15:28:20.799057894",
+      "updated": "2026-12-29T17:13:39.409439286",
       "refurbished": false
     },
     "6937574837517": {
@@ -808,7 +808,7 @@
       "price": 1199900.0,
       "list_price": 2799900.0,
       "in_stock": true,
-      "stock_level": 152,
+      "stock_level": 150,
       "url": "https://www.alkosto.com/tv-tcl-43-pulgadas-109-cm-43p7l-4k-uhd-qled-tv-smart-tv/p/6937574837517",
       "image": "https://cdn.dam.alkosto.com/products/6937574837517/6937574837517-001.webp/tv-tcl-43-pulgadas-109-cm-43p7l-4k-uhd-qled-tv-smart-tv-google?w=310",
       "created_date": "2026-03-12",
@@ -816,7 +816,7 @@
       "reviews": 23,
       "rating": 4.913,
       "heat_score": 3862871440000.0,
-      "updated": "2026-12-29T15:17:39.660010052",
+      "updated": "2026-12-29T16:42:20.235230631",
       "refurbished": false
     },
     "7705946477086": {
@@ -832,7 +832,7 @@
       "price": 1999900.0,
       "list_price": 4099900.0,
       "in_stock": true,
-      "stock_level": 1799,
+      "stock_level": 1797,
       "url": "https://www.alkosto.com/tv-kalley-65-pulgadas-164-cm-65g315-4k-uhd-max-led-smart/p/7705946477086",
       "image": "https://cdn.dam.alkosto.com/products/7705946477086/7705946477086-001.webp/tv-kalley-65-pulgadas-164-cm-65g315-4k-uhd-max-led-smart-tv-google?w=310",
       "created_date": "2025-10-21",
@@ -840,7 +840,7 @@
       "reviews": 101,
       "rating": 4.8713,
       "heat_score": 3808644190000.0,
-      "updated": "2026-12-29T15:17:39.659932997",
+      "updated": "2026-12-29T16:41:47.951495776",
       "refurbished": false
     },
     "8887549922930": {
@@ -856,7 +856,7 @@
       "price": 849900.0,
       "list_price": 1699900.0,
       "in_stock": true,
-      "stock_level": 2069,
+      "stock_level": 2065,
       "url": "https://www.alkosto.com/tv-panasonic-40-pulgadas-102-cm-40s45-fhd-led-smart-tv/p/8887549922930",
       "image": "https://cdn.dam.alkosto.com/products/8887549922930/8887549922930-001.webp/tv-panasonic-40-pulgadas-102-cm-40s45-fhd-led-smart-tv-google-con-ia?w=310",
       "created_date": "2026-11-03",
@@ -864,7 +864,7 @@
       "reviews": 6,
       "rating": 5.0,
       "heat_score": 3760581540000.0,
-      "updated": "2026-12-29T15:28:20.799146730",
+      "updated": "2026-12-29T17:13:39.409546126",
       "refurbished": false
     },
     "8806096940587": {
@@ -880,7 +880,7 @@
       "price": 4199900.0,
       "list_price": 8199800.0,
       "in_stock": true,
-      "stock_level": 136,
+      "stock_level": 134,
       "url": "https://www.alkosto.com/tv-lg-75-pulgadas-190-cm-75qned70bsa-4k-uhd-qned-mini-led/p/8806096940587",
       "image": "https://cdn.dam.alkosto.com/products/8806096940587/8806096940587-001.webp/tv-lg-75-pulgadas-190-cm-75qned70bsa-4k-uhd-qned-mini-led-smart-tv-webos-con-ia-barra-sonido-lg-sh5-600-watts?w=310",
       "created_date": "2026-05-07",
@@ -888,7 +888,7 @@
       "reviews": 26,
       "rating": 4.8462,
       "heat_score": 3747977140000.0,
-      "updated": "2026-12-29T13:38:17.070432019",
+      "updated": "2026-12-29T17:13:39.409455076",
       "refurbished": false
     },
     "7705191047621": {
@@ -904,7 +904,7 @@
       "price": 699900.0,
       "list_price": 779900.0,
       "in_stock": true,
-      "stock_level": 239,
+      "stock_level": 234,
       "url": "https://www.alkosto.com/tv-challenger-40-pulgadas-100-cm-40kr14-t2-fhd-led-smart/p/7705191047621",
       "image": "https://cdn.dam.alkosto.com/products/7705191047621/7705191047621-001.webp/tv-challenger-40-pulgadas-100-cm-40kr14-t2-fhd-led-smart-tv-roku?w=310",
       "created_date": "2026-04-16",
@@ -912,7 +912,7 @@
       "reviews": 83,
       "rating": 4.9518,
       "heat_score": 3691039000000.0,
-      "updated": "2026-12-29T15:00:14.135131879",
+      "updated": "2026-12-29T17:00:17.189578049",
       "refurbished": false
     },
     "8887549912184": {
@@ -928,7 +928,7 @@
       "price": 1049900.0,
       "list_price": 1999900.0,
       "in_stock": true,
-      "stock_level": 1001,
+      "stock_level": 1006,
       "url": "https://www.alkosto.com/tv-panasonic-43-pulgadas-108-cm-43s55cpn-fhd-qled-smart-tv/p/8887549912184",
       "image": "https://cdn.dam.alkosto.com/products/8887549912184/8887549912184-001.webp/tv-panasonic-43-pulgadas-108-cm-43s55cpn-fhd-qled-smart-tv-google?w=310",
       "created_date": "2026-04-09",
@@ -936,7 +936,7 @@
       "reviews": 25,
       "rating": 4.8,
       "heat_score": 3382450430000.0,
-      "updated": "2026-12-29T15:06:11.522897096",
+      "updated": "2026-12-29T17:13:39.409432073",
       "refurbished": false
     },
     "8887549926785": {
@@ -952,7 +952,7 @@
       "price": 1299900.0,
       "list_price": 3199900.0,
       "in_stock": true,
-      "stock_level": 359,
+      "stock_level": 356,
       "url": "https://www.alkosto.com/tv-panasonic-50-pulgadas-126-cm-50w70-4k-uhd-led-smart-tv/p/8887549926785",
       "image": "https://cdn.dam.alkosto.com/products/8887549926785/8887549926785-001.webp/tv-panasonic-50-pulgadas-126-cm-50w70-4k-uhd-led-smart-tv-google-con-ia?w=310",
       "created_date": "2026-11-03",
@@ -960,7 +960,7 @@
       "reviews": 4,
       "rating": 5.0,
       "heat_score": 3376210920000.0,
-      "updated": "2026-12-29T15:28:20.799147341",
+      "updated": "2026-12-29T17:13:39.409546717",
       "refurbished": false
     },
     "8806096903698": {
@@ -984,7 +984,7 @@
       "reviews": 11,
       "rating": 4.9091,
       "heat_score": 3309285880000.0,
-      "updated": "2026-12-29T15:28:20.799130229",
+      "updated": "2026-12-29T16:01:19.131079365",
       "refurbished": false
     },
     "6921732899356": {
@@ -1000,7 +1000,7 @@
       "price": 999900.0,
       "list_price": 1899900.0,
       "in_stock": true,
-      "stock_level": 103,
+      "stock_level": 105,
       "url": "https://www.alkosto.com/tv-tcl-43-pulgadas-109-cm-43s5k-fhd-qled-smart-tv-google/p/6921732899356",
       "image": "https://cdn.dam.alkosto.com/products/6921732899356/6921732899356-001.webp/tv-tcl-43-pulgadas-109-cm-43s5k-fhd-qled-smart-tv-google?w=310",
       "created_date": "2025-05-01",
@@ -1008,7 +1008,7 @@
       "reviews": 115,
       "rating": 4.6957,
       "heat_score": 3307627200000.0,
-      "updated": "2026-12-29T15:17:39.659834713",
+      "updated": "2026-12-29T16:25:00.565961304",
       "refurbished": false
     },
     "8806097960874": {
@@ -1024,7 +1024,7 @@
       "price": 3199900.0,
       "list_price": 5899900.0,
       "in_stock": true,
-      "stock_level": 420,
+      "stock_level": 416,
       "url": "https://www.alkosto.com/tv-samsung-75-pulgadas-1905-cm-75m75h-4k-uhd-mini-led/p/8806097960874",
       "image": "https://cdn.dam.alkosto.com/products/8806097960874/8806097960874-001.webp/tv-samsung-75-pulgadas-1905-cm-75m75h-4k-uhd-mini-led-smart-tv-con-ia?w=310",
       "created_date": "2026-04-16",
@@ -1032,7 +1032,7 @@
       "reviews": 35,
       "rating": 4.6,
       "heat_score": 3276242740000.0,
-      "updated": "2026-12-29T15:28:20.799058826",
+      "updated": "2026-12-29T17:13:39.409440028",
       "refurbished": false
     },
     "8806096757956": {
@@ -1048,7 +1048,7 @@
       "price": 1449900.0,
       "list_price": 2599900.0,
       "in_stock": true,
-      "stock_level": 83,
+      "stock_level": 81,
       "url": "https://www.alkosto.com/tv-lg-43-pulgadas-109-cm-43qned70bsa-4k-uhd-qned-mini-led/p/8806096757956",
       "image": "https://cdn.dam.alkosto.com/products/8806096757956/8806096757956-001.webp/tv-lg-43-pulgadas-109-cm-43qned70bsa-4k-uhd-qned-mini-led-smart-tv-webos-con-ia?w=310",
       "created_date": "2026-05-07",
@@ -1056,7 +1056,7 @@
       "reviews": 31,
       "rating": 4.8387,
       "heat_score": 3252716800000.0,
-      "updated": "2026-12-29T15:06:11.522912725",
+      "updated": "2026-12-29T17:13:39.409453623",
       "refurbished": false
     },
     "7705946476911": {
@@ -1072,7 +1072,7 @@
       "price": 629900.0,
       "list_price": 1299900.0,
       "in_stock": true,
-      "stock_level": 356,
+      "stock_level": 367,
       "url": "https://www.alkosto.com/tv-kalley-32-pulgadas-80-cm-32gq200-fhd-qled-smart-tv/p/7705946476911",
       "image": "https://cdn.dam.alkosto.com/products/7705946476911/7705946476911-001.webp/tv-kalley-32-pulgadas-80-cm-32gq200-fhd-qled-smart-tv-google?w=310",
       "created_date": "2025-12-03",
@@ -1080,7 +1080,7 @@
       "reviews": 91,
       "rating": 4.8462,
       "heat_score": 3071293880000.0,
-      "updated": "2026-12-29T15:17:39.659957884",
+      "updated": "2026-12-29T16:25:00.566103400",
       "refurbished": false
     },
     "7705946480604": {
@@ -1104,7 +1104,7 @@
       "reviews": 70,
       "rating": 4.8714,
       "heat_score": 2981191850000.0,
-      "updated": "2026-12-29T14:55:34.609642062",
+      "updated": "2026-12-29T16:25:00.566104141",
       "refurbished": false
     },
     "8806096753453": {
@@ -1120,7 +1120,7 @@
       "price": 1699900.0,
       "list_price": 3199900.0,
       "in_stock": true,
-      "stock_level": 50,
+      "stock_level": 46,
       "url": "https://www.alkosto.com/tv-lg-50-pulgadas-127-cm-50qned70bsa-4k-uhd-qned-mini-led/p/8806096753453",
       "image": "https://cdn.dam.alkosto.com/products/8806096753453/8806096753453-001.webp/tv-lg-50-pulgadas-127-cm-50qned70bsa-4k-uhd-qned-mini-led-smart-tv-webos-con-ia?w=310",
       "created_date": "2026-06-10",
@@ -1128,7 +1128,7 @@
       "reviews": 25,
       "rating": 4.72,
       "heat_score": 2781433370000.0,
-      "updated": "2026-12-29T15:28:20.799106886",
+      "updated": "2026-12-29T17:00:17.189638141",
       "refurbished": false
     },
     "7707138096143": {
@@ -1144,7 +1144,7 @@
       "price": 1299900.0,
       "list_price": 1909900.0,
       "in_stock": true,
-      "stock_level": 1251,
+      "stock_level": 1250,
       "url": "https://www.alkosto.com/tv-hyundai-55-pulgadas-1397-cm-hyled5531qr-4k-uhd-qled/p/7707138096143",
       "image": "https://cdn.dam.alkosto.com/products/7707138096143/7707138096143-001.webp/tv-hyundai-55-pulgadas-1397-cm-hyled5531qr-4k-uhd-qled-smart-tv-roku?w=310",
       "created_date": "2026-11-20",
@@ -1152,7 +1152,7 @@
       "reviews": 2,
       "rating": 4.5,
       "heat_score": 2695762180000.0,
-      "updated": "2026-12-29T15:17:39.660250411",
+      "updated": "2026-12-29T17:00:17.189739400",
       "refurbished": false
     },
     "7705191047645": {
@@ -1176,7 +1176,7 @@
       "reviews": 20,
       "rating": 4.9,
       "heat_score": 2636343720000.0,
-      "updated": "2026-12-29T15:17:39.660034327",
+      "updated": "2026-12-29T17:00:17.189579431",
       "refurbished": false
     },
     "7705191046372": {
@@ -1192,7 +1192,7 @@
       "price": 839900.0,
       "list_price": 859900.0,
       "in_stock": true,
-      "stock_level": 4068,
+      "stock_level": 4072,
       "url": "https://www.alkosto.com/tv-challenger-40-pulgadas-100-cm-40kg90-fhd-led-smart-tv/p/7705191046372",
       "image": "https://cdn.dam.alkosto.com/products/7705191046372/7705191046372-001.webp/tv-challenger-40-pulgadas-100-cm-40kg90-fhd-led-smart-tv-google?w=310",
       "created_date": "2025-11-12",
@@ -1200,7 +1200,7 @@
       "reviews": 36,
       "rating": 4.6944,
       "heat_score": 2631817100000.0,
-      "updated": "2026-12-29T15:00:14.135044416",
+      "updated": "2026-12-29T16:41:47.951513710",
       "refurbished": false
     },
     "8806097909026": {
@@ -1216,7 +1216,7 @@
       "price": 999900.0,
       "list_price": 1899900.0,
       "in_stock": true,
-      "stock_level": 946,
+      "stock_level": 941,
       "url": "https://www.alkosto.com/tv-samsung-40-pulgadas-1016-cm-40q5f-fhd-qled-smart-tv/p/8806097909026",
       "image": "https://cdn.dam.alkosto.com/products/8806097909026/8806097909026-001.webp/tv-samsung-40-pulgadas-1016-cm-40q5f-fhd-qled-smart-tv?w=310",
       "created_date": "2026-01-08",
@@ -1224,7 +1224,7 @@
       "reviews": 56,
       "rating": 4.7679,
       "heat_score": 2587557980000.0,
-      "updated": "2026-12-29T15:06:11.522878711",
+      "updated": "2026-12-29T17:00:17.189523507",
       "refurbished": false
     },
     "7705191047614": {
@@ -1240,7 +1240,7 @@
       "price": 509900.0,
       "list_price": 569900.0,
       "in_stock": true,
-      "stock_level": 593,
+      "stock_level": 607,
       "url": "https://www.alkosto.com/tv-challenger-32-pulgadas-80-cm-32kr14-t2-hd-led-smart-tv/p/7705191047614",
       "image": "https://cdn.dam.alkosto.com/products/7705191047614/7705191047614-001.webp/tv-challenger-32-pulgadas-80-cm-32kr14-t2-hd-led-smart-tv-roku?w=310",
       "created_date": "2026-04-16",
@@ -1248,7 +1248,7 @@
       "reviews": 108,
       "rating": 4.8056,
       "heat_score": 2479785130000.0,
-      "updated": "2026-12-29T15:17:39.660033285",
+      "updated": "2026-12-29T17:00:17.189578750",
       "refurbished": false
     },
     "7705946482073": {
@@ -1264,7 +1264,7 @@
       "price": 1599900.0,
       "list_price": 3699900.0,
       "in_stock": true,
-      "stock_level": 4020,
+      "stock_level": 4017,
       "url": "https://www.alkosto.com/tv-kalley-60-pulgadas-152-cm-60rq400-4k-qled-smart-tv-roku/p/7705946482073",
       "image": "https://cdn.dam.alkosto.com/products/7705946482073/7705946482073-001.webp/tv-kalley-60-pulgadas-152-cm-60rq400-4k-qled-smart-tv-roku?w=310",
       "created_date": "2026-10-28",
@@ -1272,7 +1272,7 @@
       "reviews": 8,
       "rating": 4.0,
       "heat_score": 2466739500000.0,
-      "updated": "2026-12-29T15:17:39.660229101",
+      "updated": "2026-12-29T17:13:39.409547399",
       "refurbished": false
     },
     "7705946479738": {
@@ -1320,7 +1320,7 @@
       "reviews": 28,
       "rating": 4.8214,
       "heat_score": 2407816810000.0,
-      "updated": "2026-12-29T15:28:20.799056942",
+      "updated": "2026-12-29T16:01:19.130893147",
       "refurbished": false
     },
     "6937574837531": {
@@ -1336,7 +1336,7 @@
       "price": 1799900.0,
       "list_price": 3999900.0,
       "in_stock": true,
-      "stock_level": 1749,
+      "stock_level": 1755,
       "url": "https://www.alkosto.com/tv-tcl-55-pulgadas-139-cm-55p7l-4k-uhd-qled-tv-smart-tv/p/6937574837531",
       "image": "https://cdn.dam.alkosto.com/products/6937574837531/6937574837531-001.webp/tv-tcl-55-pulgadas-139-cm-55p7l-4k-uhd-qled-tv-smart-tv-google?w=310",
       "created_date": "2026-03-12",
@@ -1344,7 +1344,7 @@
       "reviews": 32,
       "rating": 4.8125,
       "heat_score": 2349616810000.0,
-      "updated": "2026-12-29T15:00:14.135094018",
+      "updated": "2026-12-29T16:42:20.235231322",
       "refurbished": false
     },
     "7705191047638": {
@@ -1392,7 +1392,7 @@
       "reviews": 6,
       "rating": 4.8333,
       "heat_score": 2153419700000.0,
-      "updated": "2026-12-29T14:55:34.609779158",
+      "updated": "2026-12-29T17:13:39.409511541",
       "refurbished": false
     },
     "7705946481519": {
@@ -1408,7 +1408,7 @@
       "price": 1349900.0,
       "list_price": 3099900.0,
       "in_stock": true,
-      "stock_level": 1130,
+      "stock_level": 1125,
       "url": "https://www.alkosto.com/tv-kalley-50-pulgadas-126-cm-50g315a-4k-uhd-max-led-smart/p/7705946481519",
       "image": "https://cdn.dam.alkosto.com/products/7705946481519/7705946481519-001.webp/tv-kalley-50-pulgadas-126-cm-50g315a-4k-uhd-max-led-smart-tv-google?w=310",
       "created_date": "2026-06-27",
@@ -1416,7 +1416,7 @@
       "reviews": 8,
       "rating": 5.0,
       "heat_score": 2018764740000.0,
-      "updated": "2026-12-29T15:17:39.660105861",
+      "updated": "2026-12-29T17:13:39.409493819",
       "refurbished": false
     },
     "6937574837111": {
@@ -1440,7 +1440,7 @@
       "reviews": 20,
       "rating": 5.0,
       "heat_score": 1890715130000.0,
-      "updated": "2026-12-29T15:17:39.660008959",
+      "updated": "2026-12-29T17:00:17.189553322",
       "refurbished": false
     },
     "7705946479608": {
@@ -1456,7 +1456,7 @@
       "price": 1499900.0,
       "list_price": 3499900.0,
       "in_stock": true,
-      "stock_level": 1364,
+      "stock_level": 1361,
       "url": "https://www.alkosto.com/tv-kalley-50-pulgadas-126-cm-50gm400-4k-uhd-miniled-qled/p/7705946479608",
       "image": "https://cdn.dam.alkosto.com/products/7705946479608/7705946479608-001.webp/tv-kalley-50-pulgadas-126-cm-50gm400-4k-uhd-miniled-qled-smart-tv-google?w=310",
       "created_date": "2026-06-04",
@@ -1464,7 +1464,7 @@
       "reviews": 29,
       "rating": 4.7586,
       "heat_score": 1685647060000.0,
-      "updated": "2026-12-29T14:34:13.799570595",
+      "updated": "2026-12-29T17:13:39.409475214",
       "refurbished": false
     },
     "8887549926778": {
@@ -1488,7 +1488,7 @@
       "reviews": 1,
       "rating": 5.0,
       "heat_score": 1648251820000.0,
-      "updated": "2026-12-29T15:06:11.522961777",
+      "updated": "2026-12-29T16:11:51.176881321",
       "refurbished": false
     },
     "6921732845452": {
@@ -1504,7 +1504,7 @@
       "price": 3699900.0,
       "list_price": 7999900.0,
       "in_stock": true,
-      "stock_level": 182,
+      "stock_level": 180,
       "url": "https://www.alkosto.com/tv-tcl-65-pulgadas-165-cm-65c6k-4k-uhd-qd-mini-led-smart/p/6921732845452",
       "image": "https://cdn.dam.alkosto.com/products/6921732845452/6921732845452-001.webp/tv-tcl-65-pulgadas-165-cm-65c6k-4k-uhd-qd-mini-led-smart-tv-google?w=310",
       "created_date": "2025-04-11",
@@ -1512,7 +1512,7 @@
       "reviews": 51,
       "rating": 4.9412,
       "heat_score": 1647013440000.0,
-      "updated": "2026-12-29T14:39:36.588543754",
+      "updated": "2026-12-29T16:42:20.235030313",
       "refurbished": false
     },
     "8806097960959": {
@@ -1536,7 +1536,7 @@
       "reviews": 4,
       "rating": 5.0,
       "heat_score": 1525600840000.0,
-      "updated": "2026-12-29T15:28:20.799059898",
+      "updated": "2026-12-29T17:13:39.409440659",
       "refurbished": false
     },
     "7705191046334": {
@@ -1576,7 +1576,7 @@
       "price": 2699900.0,
       "list_price": 5999900.0,
       "in_stock": true,
-      "stock_level": 318,
+      "stock_level": 319,
       "url": "https://www.alkosto.com/tv-panasonic-65-pulgadas-164-cm-65w85-4k-uhd-qd-mini-led/p/8887549916335",
       "image": "https://cdn.dam.alkosto.com/products/8887549916335/8887549916335-001.webp/tv-panasonic-65-pulgadas-164-cm-65w85-4k-uhd-qd-mini-led-smart-tv-google-con-ia?w=310",
       "created_date": "2026-06-03",
@@ -1584,7 +1584,7 @@
       "reviews": 21,
       "rating": 4.7619,
       "heat_score": 1472634460000.0,
-      "updated": "2026-12-29T15:28:20.799095975",
+      "updated": "2026-12-29T16:41:47.951672800",
       "refurbished": false
     },
     "8887549912191": {
@@ -1600,7 +1600,7 @@
       "price": 1249900.0,
       "list_price": 2699900.0,
       "in_stock": true,
-      "stock_level": 803,
+      "stock_level": 802,
       "url": "https://www.alkosto.com/tv-panasonic-43-pulgadas-108-cm-43w80cpn-4k-uhd-qled-smart/p/8887549912191",
       "image": "https://cdn.dam.alkosto.com/products/8887549912191/8887549912191-001.webp/tv-panasonic-43-pulgadas-108-cm-43w80cpn-4k-uhd-qled-smart-tv-google-con-ia?w=310",
       "created_date": "2026-04-09",
@@ -1608,7 +1608,7 @@
       "reviews": 25,
       "rating": 4.88,
       "heat_score": 1462421300000.0,
-      "updated": "2026-12-29T13:55:59.544151450",
+      "updated": "2026-12-29T16:01:19.130879172",
       "refurbished": false
     },
     "7707138025389": {
@@ -1624,7 +1624,7 @@
       "price": 2299900.0,
       "list_price": 2779900.0,
       "in_stock": true,
-      "stock_level": 711,
+      "stock_level": 710,
       "url": "https://www.alkosto.com/tv-hyundai-70-pulgadas-1778-cm-hyled7008qr-4k-uhd-qled/p/7707138025389",
       "image": "https://cdn.dam.alkosto.com/products/7707138025389/7707138025389-001.webp/tv-hyundai-70-pulgadas-1778-cm-hyled7008qr-4k-uhd-qled-smart-tv-roku?w=310",
       "created_date": "2026-09-16",
@@ -1632,7 +1632,7 @@
       "reviews": 2,
       "rating": 5.0,
       "heat_score": 1444473110000.0,
-      "updated": "2026-12-29T15:17:39.660202822",
+      "updated": "2026-12-29T15:38:24.761157498",
       "refurbished": false
     },
     "8806096878644": {
@@ -1656,7 +1656,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 1418465540000.0,
-      "updated": "2026-12-29T14:34:13.799614017",
+      "updated": "2026-12-29T17:00:17.189718231",
       "refurbished": false
     },
     "8806099127183": {
@@ -1680,7 +1680,7 @@
       "reviews": 6,
       "rating": 4.5,
       "heat_score": 1411744530000.0,
-      "updated": "2026-12-29T15:28:20.799096997",
+      "updated": "2026-12-29T17:13:39.409476707",
       "refurbished": false
     },
     "8806096839270": {
@@ -1696,7 +1696,7 @@
       "price": 1349900.0,
       "list_price": 2399900.0,
       "in_stock": true,
-      "stock_level": 313,
+      "stock_level": 314,
       "url": "https://www.alkosto.com/tv-lg-43-pulgadas-109-cm-43nu800bpsc-nano-4k-uhd-led-smart/p/8806096839270",
       "image": "https://cdn.dam.alkosto.com/products/8806096839270/8806096839270-001.webp/tv-lg-43-pulgadas-109-cm-43nu800bpsc-nano-4k-uhd-led-smart-tv-webos-con-ia?w=310",
       "created_date": "2026-05-07",
@@ -1704,7 +1704,7 @@
       "reviews": 13,
       "rating": 4.9231,
       "heat_score": 1375947900000.0,
-      "updated": "2026-12-29T15:28:20.799074966",
+      "updated": "2026-12-29T16:11:51.176824835",
       "refurbished": false
     },
     "7705191046341": {
@@ -1720,7 +1720,7 @@
       "price": 1659900.0,
       "list_price": 1699900.0,
       "in_stock": true,
-      "stock_level": 351,
+      "stock_level": 357,
       "url": "https://www.alkosto.com/tv-challenger-58-pulgadas-146-cm-58kg290bt-4k-uhd-qled/p/7705191046341",
       "image": "https://cdn.dam.alkosto.com/products/7705191046341/7705191046341-001.webp/tv-challenger-58-pulgadas-146-cm-58kg290bt-4k-uhd-qled-smart-tv-google?w=310",
       "created_date": "2025-11-12",
@@ -1728,7 +1728,7 @@
       "reviews": 37,
       "rating": 4.8378,
       "heat_score": 1353488700000.0,
-      "updated": "2026-12-29T15:00:14.135045307",
+      "updated": "2026-12-29T17:00:17.189500213",
       "refurbished": false
     },
     "8806096940662": {
@@ -1744,7 +1744,7 @@
       "price": 4999900.0,
       "list_price": 10199800.0,
       "in_stock": true,
-      "stock_level": 44,
+      "stock_level": 43,
       "url": "https://www.alkosto.com/tv-lg-85-pulgadas-215-cm-85nu855bpsa-nano-4k-uhd-led-smart/p/8806096940662",
       "image": "https://cdn.dam.alkosto.com/products/8806096940662/8806096940662-001.webp/tv-lg-85-pulgadas-215-cm-85nu855bpsa-nano-4k-uhd-led-smart-tv-webos-con-ia-barra-sonido-lg-s30a-140-watts?w=310",
       "created_date": "2026-05-07",
@@ -1752,7 +1752,7 @@
       "reviews": 12,
       "rating": 4.8333,
       "heat_score": 1341989920000.0,
-      "updated": "2026-12-29T15:28:20.799075958",
+      "updated": "2026-12-29T16:41:47.951641811",
       "refurbished": false
     },
     "8806099025090": {
@@ -1768,7 +1768,7 @@
       "price": 2199900.0,
       "list_price": 5339900.0,
       "in_stock": true,
-      "stock_level": 236,
+      "stock_level": 234,
       "url": "https://www.alkosto.com/tv-samsung-55-pulgadas-1397-cm-55qn70h-4k-uhd-mini-led/p/8806099025090",
       "image": "https://cdn.dam.alkosto.com/products/8806099025090/8806099025090-001.webp/tv-samsung-55-pulgadas-1397-cm-55qn70h-4k-uhd-mini-led-smart-tv-con-ia?w=310",
       "created_date": "2026-05-09",
@@ -1776,7 +1776,7 @@
       "reviews": 6,
       "rating": 5.0,
       "heat_score": 1330614290000.0,
-      "updated": "2026-12-29T15:06:11.522917154",
+      "updated": "2026-12-29T16:41:47.951647963",
       "refurbished": false
     },
     "6921732899332": {
@@ -1792,7 +1792,7 @@
       "price": 649900.0,
       "list_price": 1499900.0,
       "in_stock": true,
-      "stock_level": 70,
+      "stock_level": 72,
       "url": "https://www.alkosto.com/tv-tcl-32-pulgadas-81-cm-32s5k-fhd-qled-smart-tv-google/p/6921732899332",
       "image": "https://cdn.dam.alkosto.com/products/6921732899332/6921732899332-001.webp/tv-tcl-32-pulgadas-81-cm-32s5k-fhd-qled-smart-tv-google?w=310",
       "created_date": "2025-05-01",
@@ -1800,7 +1800,7 @@
       "reviews": 85,
       "rating": 4.8118,
       "heat_score": 1285642600000.0,
-      "updated": "2026-12-29T15:17:39.659833882",
+      "updated": "2026-12-29T16:42:20.235039150",
       "refurbished": false
     },
     "7707138034404": {
@@ -1824,7 +1824,7 @@
       "reviews": 27,
       "rating": 4.8148,
       "heat_score": 1261290750000.0,
-      "updated": "2026-12-29T15:17:39.659825126",
+      "updated": "2026-12-29T17:00:17.189401669",
       "refurbished": false
     },
     "8806099448523": {
@@ -1840,7 +1840,7 @@
       "price": 1399900.0,
       "list_price": 2999900.0,
       "in_stock": true,
-      "stock_level": 318,
+      "stock_level": 776,
       "url": "https://www.alkosto.com/tv-samsung-50-pulgadas-127-cm-50m60h-fhd-mini-led-smart-tv/p/8806099448523",
       "image": "https://cdn.dam.alkosto.com/products/8806099448523/8806099448523-001.webp/tv-samsung-50-pulgadas-127-cm-50m60h-fhd-mini-led-smart-tv?w=310",
       "created_date": "2026-10-28",
@@ -1848,7 +1848,7 @@
       "reviews": 7,
       "rating": 4.4286,
       "heat_score": 1255367230000.0,
-      "updated": "2026-12-29T15:28:20.799148013",
+      "updated": "2026-12-29T17:00:17.189732447",
       "refurbished": false
     },
     "8806099442729": {
@@ -1864,7 +1864,7 @@
       "price": 2899900.0,
       "list_price": 6589900.0,
       "in_stock": true,
-      "stock_level": 81,
+      "stock_level": 77,
       "url": "https://www.alkosto.com/tv-samsung-55-pulgadas-1397-cm-55ls03h-4k-uhd-qled-the/p/8806099442729",
       "image": "https://cdn.dam.alkosto.com/products/8806099442729/8806099442729-001.webp/tv-samsung-55-pulgadas-1397-cm-55ls03h-4k-uhd-qled-the-frame-smart-tv-con-ia-incluye-marco-caoba-vg-scfh55tkbzx?w=310",
       "created_date": "2026-06-11",
@@ -1872,7 +1872,7 @@
       "reviews": 12,
       "rating": 4.8333,
       "heat_score": 1219933370000.0,
-      "updated": "2026-12-29T15:28:20.799103459",
+      "updated": "2026-12-29T17:13:39.409487216",
       "refurbished": false
     },
     "7707138039874": {
@@ -1888,7 +1888,7 @@
       "price": 1369900.0,
       "list_price": 1758900.0,
       "in_stock": true,
-      "stock_level": 206,
+      "stock_level": 205,
       "url": "https://www.alkosto.com/tv-hyundai-55-pulgadas-1397cm-hyled5528g-4k-uhd-led-smart/p/7707138039874",
       "image": "https://cdn.dam.alkosto.com/products/7707138039874/7707138039874-001.webp/tv-hyundai-55-pulgadas-1397cm-hyled5528g-4k-uhd-led-smart-tv-google?w=310",
       "created_date": "2026-07-18",
@@ -1896,7 +1896,7 @@
       "reviews": 11,
       "rating": 5.0,
       "heat_score": 1183526890000.0,
-      "updated": "2026-12-29T13:55:59.544274440",
+      "updated": "2026-12-29T17:00:17.189662496",
       "refurbished": false
     },
     "7705946481533": {
@@ -1912,7 +1912,7 @@
       "price": 1399900.0,
       "list_price": 3399900.0,
       "in_stock": true,
-      "stock_level": 467,
+      "stock_level": 466,
       "url": "https://www.alkosto.com/tv-kalley-50-pulgadas-138cm-50gq405a-4k-uhd-qled-smart-tv/p/7705946481533",
       "image": "https://cdn.dam.alkosto.com/products/7705946481533/7705946481533-001.webp/tv-kalley-50-pulgadas-138cm-50gq405a-4k-uhd-qled-smart-tv-google?w=310",
       "created_date": "2026-06-27",
@@ -1920,7 +1920,7 @@
       "reviews": 5,
       "rating": 4.6,
       "heat_score": 1179326060000.0,
-      "updated": "2026-12-29T14:55:34.609766474",
+      "updated": "2026-12-29T16:41:47.951693248",
       "refurbished": false
     },
     "8806096701201": {
@@ -1936,7 +1936,7 @@
       "price": 2499900.0,
       "list_price": 4299900.0,
       "in_stock": true,
-      "stock_level": 404,
+      "stock_level": 405,
       "url": "https://www.alkosto.com/tv-lg-65-pulgadas-165-cm-65nu855bpsa-nano-4k-uhd-led-smart/p/8806096701201",
       "image": "https://cdn.dam.alkosto.com/products/8806096701201/8806096701201-001.webp/tv-lg-65-pulgadas-165-cm-65nu855bpsa-nano-4k-uhd-led-smart-tv-webos-con-ia?w=310",
       "created_date": "2026-05-07",
@@ -1944,7 +1944,7 @@
       "reviews": 47,
       "rating": 4.8936,
       "heat_score": 1158652140000.0,
-      "updated": "2026-12-29T14:10:08.518035442",
+      "updated": "2026-12-29T16:41:47.951636120",
       "refurbished": false
     },
     "8887549922879": {
@@ -1960,7 +1960,7 @@
       "price": 2099900.0,
       "list_price": 4499900.0,
       "in_stock": true,
-      "stock_level": 824,
+      "stock_level": 822,
       "url": "https://www.alkosto.com/tv-panasonic-65-pulgadas-164-cm-65w70-4k-uhd-led-smart-tv/p/8887549922879",
       "image": "https://cdn.dam.alkosto.com/products/8887549922879/8887549922879-001.webp/tv-panasonic-65-pulgadas-164-cm-65w70-4k-uhd-led-smart-tv-google-con-ia?w=310",
       "created_date": "2026-11-03",
@@ -1968,7 +1968,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 1123055470000.0,
-      "updated": "2026-12-29T15:06:11.522961116",
+      "updated": "2026-12-29T17:00:17.189729902",
       "refurbished": false
     },
     "6921732845483": {
@@ -1984,7 +1984,7 @@
       "price": 4699900.0,
       "list_price": 10999900.0,
       "in_stock": true,
-      "stock_level": 100,
+      "stock_level": 99,
       "url": "https://www.alkosto.com/tv-tcl-75-pulgadas-1905-cm-75c6k-4k-uhd-qd-mini-led-smart/p/6921732845483",
       "image": "https://cdn.dam.alkosto.com/products/6921732845483/6921732845483-001.webp/tv-tcl-75-pulgadas-1905-cm-75c6k-4k-uhd-qd-mini-led-smart-tv-google?w=310",
       "created_date": "2025-04-11",
@@ -1992,7 +1992,7 @@
       "reviews": 26,
       "rating": 5.0,
       "heat_score": 1092413450000.0,
-      "updated": "2026-12-29T13:40:27.286645950",
+      "updated": "2026-12-29T16:42:20.235032027",
       "refurbished": false
     },
     "7705946476935": {
@@ -2056,7 +2056,7 @@
       "price": 819900.0,
       "list_price": 1109900.0,
       "in_stock": true,
-      "stock_level": 89,
+      "stock_level": 92,
       "url": "https://www.alkosto.com/tv-hyundai-43-pulgadas-1092-cm-hyled4327qr-fhd-qled-smart/p/7707138015243",
       "image": "https://cdn.dam.alkosto.com/products/7707138015243/7707138015243-001.webp/tv-hyundai-43-pulgadas-1092-cm-hyled4327qr-fhd-qled-smart-tv-roku?w=310",
       "created_date": "2026-12-10",
@@ -2064,7 +2064,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 1048779840000.0,
-      "updated": "2026-12-29T15:17:39.660255551",
+      "updated": "2026-12-29T17:13:39.409559692",
       "refurbished": false
     },
     "8806096675847": {
@@ -2104,7 +2104,7 @@
       "price": 2399900.0,
       "list_price": 4099900.0,
       "in_stock": true,
-      "stock_level": 606,
+      "stock_level": 605,
       "url": "https://www.alkosto.com/tv-kalley-65-pulgadas-164-cm-65gq405-4k-uhd-qled-smart-tv/p/7705946479806",
       "image": "https://cdn.dam.alkosto.com/products/7705946479806/7705946479806-001.webp/tv-kalley-65-pulgadas-164-cm-65gq405-4k-uhd-qled-smart-tv-google?w=310",
       "created_date": "2025-04-02",
@@ -2112,7 +2112,7 @@
       "reviews": 50,
       "rating": 4.8,
       "heat_score": 999914740000.0,
-      "updated": "2026-12-29T12:53:33.627725531",
+      "updated": "2026-12-29T17:13:39.409283205",
       "refurbished": false
     },
     "8887549922756": {
@@ -2160,7 +2160,7 @@
       "reviews": 8,
       "rating": 4.875,
       "heat_score": 957967230000.0,
-      "updated": "2026-12-29T15:28:20.799054638",
+      "updated": "2026-12-29T17:13:39.409438605",
       "refurbished": false
     },
     "8806099056469": {
@@ -2176,7 +2176,7 @@
       "price": 3399900.0,
       "list_price": 4899900.0,
       "in_stock": true,
-      "stock_level": 82,
+      "stock_level": 81,
       "url": "https://www.alkosto.com/tv-samsung-48-pulgadas-12192-cm-48s90h-4k-uhd-oled-smart/p/8806099056469",
       "image": "https://cdn.dam.alkosto.com/products/8806099056469/8806099056469-001.webp/tv-samsung-48-pulgadas-12192-cm-48s90h-4k-uhd-oled-smart-tv-con-ia?w=310",
       "created_date": "2026-05-19",
@@ -2184,7 +2184,7 @@
       "reviews": 10,
       "rating": 4.8,
       "heat_score": 956652900000.0,
-      "updated": "2026-12-29T14:34:13.799557511",
+      "updated": "2026-12-29T16:41:47.951655908",
       "refurbished": false
     },
     "8806099442743": {
@@ -2200,7 +2200,7 @@
       "price": 3899900.0,
       "list_price": 9439900.0,
       "in_stock": true,
-      "stock_level": 132,
+      "stock_level": 130,
       "url": "https://www.alkosto.com/tv-samsung-65-pulgadas-1651-cm-65ls03h-4k-uhd-qled-the/p/8806099442743",
       "image": "https://cdn.dam.alkosto.com/products/8806099442743/8806099442743-001.webp/tv-samsung-65-pulgadas-1651-cm-65ls03h-4k-uhd-qled-the-frame-smart-tv-con-ia-incluye-marco-caoba-vg-scfh65tkbzx?w=310",
       "created_date": "2026-06-11",
@@ -2208,7 +2208,7 @@
       "reviews": 8,
       "rating": 4.5,
       "heat_score": 939891600000.0,
-      "updated": "2026-12-29T15:28:20.799105162",
+      "updated": "2026-12-29T17:13:39.409488198",
       "refurbished": false
     },
     "8887549916342": {
@@ -2224,7 +2224,7 @@
       "price": 3499900.0,
       "list_price": 7999900.0,
       "in_stock": true,
-      "stock_level": 396,
+      "stock_level": 397,
       "url": "https://www.alkosto.com/tv-panasonic-75-pulgadas-189-cm-75w85-4k-uhd-qd-mini-led/p/8887549916342",
       "image": "https://cdn.dam.alkosto.com/products/8887549916342/8887549916342-001.webp/tv-panasonic-75-pulgadas-189-cm-75w85-4k-uhd-qd-mini-led-smart-tv-google-con-ia?w=310",
       "created_date": "2026-06-03",
@@ -2232,7 +2232,7 @@
       "reviews": 16,
       "rating": 4.875,
       "heat_score": 926864420000.0,
-      "updated": "2026-12-29T13:00:47.445862417",
+      "updated": "2026-12-29T16:01:19.130974078",
       "refurbished": false
     },
     "6937574860485": {
@@ -2248,7 +2248,7 @@
       "price": 2699900.0,
       "list_price": 6999900.0,
       "in_stock": true,
-      "stock_level": 222,
+      "stock_level": 221,
       "url": "https://www.alkosto.com/tv-tcl-65-pulgadas-165-cm-65a400-4k-uhd-qled-tv-smart-tv/p/6937574860485",
       "image": "https://cdn.dam.alkosto.com/products/6937574860485/6937574860485-001.webp/tv-tcl-65-pulgadas-165-cm-65a400-4k-uhd-qled-tv-smart-tv-google?w=310",
       "created_date": "2026-05-08",
@@ -2256,7 +2256,7 @@
       "reviews": 6,
       "rating": 4.5,
       "heat_score": 882320170000.0,
-      "updated": "2026-12-29T14:39:36.588743508",
+      "updated": "2026-12-29T17:00:17.189598607",
       "refurbished": false
     },
     "6937574882838": {
@@ -2272,7 +2272,7 @@
       "price": 599900.0,
       "list_price": 1399900.0,
       "in_stock": true,
-      "stock_level": 333,
+      "stock_level": 330,
       "url": "https://www.alkosto.com/tv-tcl-32-pulgadas-81-cm-32s5lr-fhd-qled-smart-tv-roku/p/6937574882838",
       "image": "https://cdn.dam.alkosto.com/products/6937574882838/6937574882838-001.webp/tv-tcl-32-pulgadas-81-cm-32s5lr-fhd-qled-smart-tv-roku?w=310",
       "created_date": "2026-11-11",
@@ -2280,7 +2280,7 @@
       "reviews": 2,
       "rating": 3.5,
       "heat_score": 881868910000.0,
-      "updated": "2026-12-29T15:00:14.135382688",
+      "updated": "2026-12-29T16:42:20.235503736",
       "refurbished": false
     },
     "8806096725771": {
@@ -2320,7 +2320,7 @@
       "price": 2399900.0,
       "list_price": 4999900.0,
       "in_stock": true,
-      "stock_level": 764,
+      "stock_level": 765,
       "url": "https://www.alkosto.com/tv-panasonic-65-pulgadas-164-cm-65w80cpn-4k-uhd-qled-smart/p/8887549912221",
       "image": "https://cdn.dam.alkosto.com/products/8887549912221/8887549912221-001.webp/tv-panasonic-65-pulgadas-164-cm-65w80cpn-4k-uhd-qled-smart-tv-google-con-ia?w=310",
       "created_date": "2026-04-09",
@@ -2328,7 +2328,7 @@
       "reviews": 13,
       "rating": 4.7692,
       "heat_score": 841141180000.0,
-      "updated": "2026-12-29T13:55:59.544153694",
+      "updated": "2026-12-29T17:00:17.189572258",
       "refurbished": false
     },
     "7707138001321": {
@@ -2344,7 +2344,7 @@
       "price": 1669900.0,
       "list_price": 1899900.0,
       "in_stock": true,
-      "stock_level": 825,
+      "stock_level": 823,
       "url": "https://www.alkosto.com/tv-hyundai-55-pulgadas-1397-cm-hyled5530qmg-4k-uhd-mini/p/7707138001321",
       "image": "https://cdn.dam.alkosto.com/products/7707138001321/7707138001321-001.webp/tv-hyundai-55-pulgadas-1397-cm-hyled5530qmg-4k-uhd-mini-led-smart-tv-google?w=310",
       "created_date": "2025-12-04",
@@ -2352,7 +2352,7 @@
       "reviews": 26,
       "rating": 4.8462,
       "heat_score": 835118100000.0,
-      "updated": "2026-12-29T14:55:34.609644777",
+      "updated": "2026-12-29T17:13:39.409372411",
       "refurbished": false
     },
     "6937574837777": {
@@ -2368,7 +2368,7 @@
       "price": 1649900.0,
       "list_price": 3199900.0,
       "in_stock": true,
-      "stock_level": 73,
+      "stock_level": 81,
       "url": "https://www.alkosto.com/tv-tcl-50-pulgadas-127-cm-50p7l-4k-uhd-qled-tv-smart-tv/p/6937574837777",
       "image": "https://cdn.dam.alkosto.com/products/6937574837777/6937574837777-001.webp/tv-tcl-50-pulgadas-127-cm-50p7l-4k-uhd-qled-tv-smart-tv-google?w=310",
       "created_date": "2026-03-12",
@@ -2376,7 +2376,7 @@
       "reviews": 17,
       "rating": 4.8235,
       "heat_score": 824740080000.0,
-      "updated": "2026-12-29T15:00:14.135095491",
+      "updated": "2026-12-29T16:25:00.566160196",
       "refurbished": false
     },
     "8806097954774": {
@@ -2400,7 +2400,7 @@
       "reviews": 1,
       "rating": 4.0,
       "heat_score": 818048740000.0,
-      "updated": "2026-12-29T15:28:20.799052644",
+      "updated": "2026-12-29T17:13:39.409436952",
       "refurbished": false
     },
     "6937574851803": {
@@ -2472,7 +2472,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 743685710000.0,
-      "updated": "2026-12-29T15:28:20.799106084",
+      "updated": "2026-12-29T17:13:39.409488949",
       "refurbished": false
     },
     "8806096839256": {
@@ -2488,7 +2488,7 @@
       "price": 7799900.0,
       "list_price": 13999900.0,
       "in_stock": true,
-      "stock_level": 140,
+      "stock_level": 139,
       "url": "https://www.alkosto.com/tv-lg-98-pulgadas-248-cm-98nu855bpsb-nano-4k-uhd-led-smart/p/8806096839256",
       "image": "https://cdn.dam.alkosto.com/products/8806096839256/8806096839256-001.webp/tv-lg-98-pulgadas-248-cm-98nu855bpsb-nano-4k-uhd-led-smart-tv-con-ia?w=310",
       "created_date": "2026-07-10",
@@ -2496,7 +2496,7 @@
       "reviews": 1,
       "rating": 1.0,
       "heat_score": 720999160000.0,
-      "updated": "2026-12-29T13:55:59.544268599",
+      "updated": "2026-12-29T17:13:39.409503597",
       "refurbished": false
     },
     "8806099104436": {
@@ -2520,7 +2520,7 @@
       "reviews": 3,
       "rating": 5.0,
       "heat_score": 684015130000.0,
-      "updated": "2026-12-29T15:28:20.799090776",
+      "updated": "2026-12-29T17:13:39.409469803",
       "refurbished": false
     },
     "8806097966135": {
@@ -2536,7 +2536,7 @@
       "price": 3999900.0,
       "list_price": 7169900.0,
       "in_stock": true,
-      "stock_level": 71,
+      "stock_level": 69,
       "url": "https://www.alkosto.com/tv-samsung-55-pulgadas-1397-cm-55s85h-4k-uhd-oled-smart-tv/p/8806097966135",
       "image": "https://cdn.dam.alkosto.com/products/8806097966135/8806097966135-001.webp/tv-samsung-55-pulgadas-1397-cm-55s85h-4k-uhd-oled-smart-tv-con-ia?w=310",
       "created_date": "2026-05-14",
@@ -2544,7 +2544,7 @@
       "reviews": 10,
       "rating": 4.7,
       "heat_score": 666369750000.0,
-      "updated": "2026-12-29T15:28:20.799080436",
+      "updated": "2026-12-29T16:41:47.951649576",
       "refurbished": false
     },
     "8887549912238": {
@@ -2584,7 +2584,7 @@
       "price": 3999900.0,
       "list_price": 9999900.0,
       "in_stock": true,
-      "stock_level": 6,
+      "stock_level": 4,
       "url": "https://www.alkosto.com/tv-kalley-85-pulgadas-149-cm-85gq405-4k-uhd-qled-smart-tv/p/7705946479813",
       "image": "https://cdn.dam.alkosto.com/products/7705946479813/7705946479813-001.webp/tv-kalley-85-pulgadas-149-cm-85gq405-4k-uhd-qled-smart-tv-google?w=310",
       "created_date": "2025-10-21",
@@ -2592,7 +2592,7 @@
       "reviews": 6,
       "rating": 4.8333,
       "heat_score": 571414290000.0,
-      "updated": "2026-12-29T13:55:59.544016407",
+      "updated": "2026-12-29T16:01:19.130772853",
       "refurbished": false
     },
     "8806099047573": {
@@ -2616,7 +2616,7 @@
       "reviews": 2,
       "rating": 5.0,
       "heat_score": 569742030000.0,
-      "updated": "2026-12-29T15:28:20.799083572",
+      "updated": "2026-12-29T17:13:39.409463371",
       "refurbished": false
     },
     "8887549912160": {
@@ -2632,7 +2632,7 @@
       "price": 799900.0,
       "list_price": 1499900.0,
       "in_stock": true,
-      "stock_level": 494,
+      "stock_level": 497,
       "url": "https://www.alkosto.com/tv-panasonic-32-pulgadas-80-cm-32s50cpn-hd-qled-smart-tv/p/8887549912160",
       "image": "https://cdn.dam.alkosto.com/products/8887549912160/8887549912160-001.webp/tv-panasonic-32-pulgadas-80-cm-32s50cpn-hd-qled-smart-tv-google?w=310",
       "created_date": "2026-04-09",
@@ -2640,7 +2640,7 @@
       "reviews": 9,
       "rating": 4.8889,
       "heat_score": 563626890000.0,
-      "updated": "2026-12-29T14:55:34.609702224",
+      "updated": "2026-12-29T16:11:51.176801241",
       "refurbished": false
     },
     "8806099134457": {
@@ -2664,7 +2664,7 @@
       "reviews": 1,
       "rating": 5.0,
       "heat_score": 563020170000.0,
-      "updated": "2026-12-29T15:28:20.799109461",
+      "updated": "2026-12-29T17:13:39.409491895",
       "refurbished": false
     },
     "7707138083402": {
@@ -2688,7 +2688,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 537781510000.0,
-      "updated": "2026-12-29T15:17:39.660249810",
+      "updated": "2026-12-29T15:38:24.761197433",
       "refurbished": false
     },
     "8806096819302": {
@@ -2736,7 +2736,7 @@
       "reviews": 1,
       "rating": 1.0,
       "heat_score": 510999410000.0,
-      "updated": "2026-12-29T15:28:20.799091848",
+      "updated": "2026-12-29T17:13:39.409470545",
       "refurbished": false
     },
     "8806097966159": {
@@ -2856,7 +2856,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 462180670000.0,
-      "updated": "2026-12-29T15:28:20.799094022",
+      "updated": "2026-12-29T17:13:39.409471918",
       "refurbished": false
     },
     "6921732899394": {
@@ -2872,7 +2872,7 @@
       "price": 2099900.0,
       "list_price": 4799900.0,
       "in_stock": true,
-      "stock_level": 433,
+      "stock_level": 431,
       "url": "https://www.alkosto.com/tv-tcl-65-pulgadas-165-cm-65v6c-4k-uhd-smart-tv-google/p/6921732899394",
       "image": "https://cdn.dam.alkosto.com/products/6921732899394/6921732899394-001.webp/tv-tcl-65-pulgadas-165-cm-65v6c-4k-uhd-smart-tv-google?w=310",
       "created_date": "2025-04-03",
@@ -2880,7 +2880,7 @@
       "reviews": 43,
       "rating": 4.7674,
       "heat_score": 446098520000.0,
-      "updated": "2026-12-29T15:00:14.134941664",
+      "updated": "2026-12-29T17:00:17.189394987",
       "refurbished": false
     },
     "8806097948346": {
@@ -2904,7 +2904,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 439490750000.0,
-      "updated": "",
+      "updated": "2026-12-29T16:01:19.130998835",
       "refurbished": false
     },
     "8806097966326": {
@@ -2928,7 +2928,7 @@
       "reviews": 1,
       "rating": 5.0,
       "heat_score": 431927730000.0,
-      "updated": "2026-12-29T15:28:20.799081408",
+      "updated": "2026-12-29T17:13:39.409461869",
       "refurbished": false
     },
     "7705946479615": {
@@ -2944,7 +2944,7 @@
       "price": 1999900.0,
       "list_price": 3899900.0,
       "in_stock": true,
-      "stock_level": 309,
+      "stock_level": 310,
       "url": "https://www.alkosto.com/tv-kalley-55-pulgadas-139-cm-55gm400-4k-uhd-miniled-qled/p/7705946479615",
       "image": "https://cdn.dam.alkosto.com/products/7705946479615/7705946479615-001.webp/tv-kalley-55-pulgadas-139-cm-55gm400-4k-uhd-miniled-qled-smart-tv-google?w=310",
       "created_date": "2026-06-04",
@@ -2952,7 +2952,7 @@
       "reviews": 19,
       "rating": 4.8947,
       "heat_score": 430901680000.0,
-      "updated": "2026-12-29T13:55:59.544238022",
+      "updated": "2026-12-29T16:01:19.130975120",
       "refurbished": false
     },
     "8806097999171": {
@@ -2968,7 +2968,7 @@
       "price": 2199000.0,
       "list_price": 3899900.0,
       "in_stock": true,
-      "stock_level": 214,
+      "stock_level": 217,
       "url": "https://www.alkosto.com/tv-samsung-55-pulgadas-1397-cm-55m80h-4k-uhd-mini-led/p/8806097999171",
       "image": "https://cdn.dam.alkosto.com/products/8806097999171/8806097999171-001.webp/tv-samsung-55-pulgadas-1397-cm-55m80h-4k-uhd-mini-led-smart-tv-con-ia?w=310",
       "created_date": "2026-04-18",
@@ -2976,7 +2976,7 @@
       "reviews": 14,
       "rating": 5.0,
       "heat_score": 404266470000.0,
-      "updated": "2026-12-29T15:06:11.522907165",
+      "updated": "2026-12-29T17:13:39.409446239",
       "refurbished": false
     },
     "6937574851841": {
@@ -3016,7 +3016,7 @@
       "price": 3299900.0,
       "list_price": 6899900.0,
       "in_stock": true,
-      "stock_level": 111,
+      "stock_level": 110,
       "url": "https://www.alkosto.com/tv-kalley-65-pulgadas-165-cm-65gm405-4k-uhd-miniled-qled/p/7705946474313",
       "image": "https://cdn.dam.alkosto.com/products/7705946474313/7705946474313-001.webp/tv-kalley-65-pulgadas-165-cm-65gm405-4k-uhd-miniled-qled-gaming-smart-tv-google?w=310",
       "created_date": "2026-04-13",
@@ -3024,7 +3024,7 @@
       "reviews": 11,
       "rating": 5.0,
       "heat_score": 403348740000.0,
-      "updated": "2026-12-29T13:28:16.973148472",
+      "updated": "2026-12-29T16:41:47.951605954",
       "refurbished": false
     },
     "8806096753491": {
@@ -3096,7 +3096,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 369729410000.0,
-      "updated": "2026-12-29T15:28:20.799110573",
+      "updated": "2026-12-29T17:13:39.409492616",
       "refurbished": false
     },
     "8806099058029": {
@@ -3168,7 +3168,7 @@
       "reviews": 2,
       "rating": 4.5,
       "heat_score": 330240330000.0,
-      "updated": "2026-12-29T13:55:59.544341706",
+      "updated": "2026-12-29T16:01:19.131086178",
       "refurbished": false
     },
     "8806096984666": {
@@ -3184,7 +3184,7 @@
       "price": 2149900.0,
       "list_price": 4799800.0,
       "in_stock": true,
-      "stock_level": 1018,
+      "stock_level": 1016,
       "url": "https://www.alkosto.com/tv-lg-55-pulgadas-139-cm-55qned65bsa-4k-uhd-qned-mini-led/p/8806096984666",
       "image": "https://cdn.dam.alkosto.com/products/8806096984666/8806096984666-001.webp/tv-lg-55-pulgadas-139-cm-55qned65bsa-4k-uhd-qned-mini-led-smart-tv-webos-con-ia-barra-sonido-lg-s20a-50-watts?w=310",
       "created_date": "2026-12-05",
@@ -3192,7 +3192,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 307128570000.0,
-      "updated": "2026-12-29T15:28:20.799152722",
+      "updated": "2026-12-29T17:13:39.409559181",
       "refurbished": false
     },
     "8806096819319": {
@@ -3264,7 +3264,7 @@
       "reviews": 1,
       "rating": 5.0,
       "heat_score": 299154620000.0,
-      "updated": "2026-12-29T15:28:20.799102488",
+      "updated": "2026-12-29T17:13:39.409486385",
       "refurbished": false
     },
     "8887549912177": {
@@ -3280,7 +3280,7 @@
       "price": 999900.0,
       "list_price": 1899900.0,
       "in_stock": true,
-      "stock_level": 760,
+      "stock_level": 758,
       "url": "https://www.alkosto.com/tv-panasonic-40-pulgadas-100-cm-40s55cpn-fhd-qled-smart-tv/p/8887549912177",
       "image": "https://cdn.dam.alkosto.com/products/8887549912177/8887549912177-001.webp/tv-panasonic-40-pulgadas-100-cm-40s55cpn-fhd-qled-smart-tv-google?w=310",
       "created_date": "2026-04-09",
@@ -3288,7 +3288,7 @@
       "reviews": 14,
       "rating": 4.5714,
       "heat_score": 296020760000.0,
-      "updated": "2026-12-29T12:45:53.259679012",
+      "updated": "2026-12-29T17:13:39.409431372",
       "refurbished": false
     },
     "6937574852343": {
@@ -3336,7 +3336,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 273103360000.0,
-      "updated": "2026-12-29T15:28:20.799079404",
+      "updated": "2026-12-29T17:13:39.409460396",
       "refurbished": false
     },
     "8806096940594": {
@@ -3352,7 +3352,7 @@
       "price": 6099900.0,
       "list_price": 11599800.0,
       "in_stock": true,
-      "stock_level": 97,
+      "stock_level": 95,
       "url": "https://www.alkosto.com/tv-lg-85-pulgadas-215-cm-85qned70bsa-4k-uhd-qned-mini-led/p/8806096940594",
       "image": "https://cdn.dam.alkosto.com/products/8806096940594/8806096940594-001.webp/tv-lg-85-pulgadas-215-cm-85qned70bsa-4k-uhd-qned-mini-led-smart-tv-webos-con-ia-barra-sonido-lg-sh5-600-watts?w=310",
       "created_date": "2026-05-07",
@@ -3360,7 +3360,7 @@
       "reviews": 5,
       "rating": 5.0,
       "heat_score": 263525040000.0,
-      "updated": "2026-12-29T14:34:13.799548544",
+      "updated": "2026-12-29T16:41:47.951642653",
       "refurbished": false
     },
     "7705946480864": {
@@ -3400,7 +3400,7 @@
       "price": 2799900.0,
       "list_price": 5999900.0,
       "in_stock": true,
-      "stock_level": 321,
+      "stock_level": 322,
       "url": "https://www.alkosto.com/tv-panasonic-65-pulgadas-164-cm-65w90-4k-uhd-qd-mini-led/p/8887549922770",
       "image": "https://cdn.dam.alkosto.com/products/8887549922770/8887549922770-001.webp/tv-panasonic-65-pulgadas-164-cm-65w90-4k-uhd-qd-mini-led-smart-tv-google-con-ia?w=310",
       "created_date": "2026-11-20",
@@ -3408,7 +3408,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 231504200000.0,
-      "updated": "2026-12-29T12:45:53.259811990",
+      "updated": "2026-12-29T16:01:19.131121574",
       "refurbished": false
     },
     "8806096725870": {
@@ -3432,7 +3432,7 @@
       "reviews": 22,
       "rating": 4.9545,
       "heat_score": 230946000000.0,
-      "updated": "2026-12-29T13:18:29.772143653",
+      "updated": "2026-12-29T16:41:47.951639317",
       "refurbished": false
     },
     "8806096673164": {
@@ -3448,7 +3448,7 @@
       "price": 2999900.0,
       "list_price": 5399900.0,
       "in_stock": true,
-      "stock_level": 12,
+      "stock_level": 13,
       "url": "https://www.alkosto.com/tv-lg-55-pulgadas-139-cm-55qned85bsg-4k-uhd-qned-mini-led/p/8806096673164",
       "image": "https://cdn.dam.alkosto.com/products/8806096673164/8806096673164-001.webp/tv-lg-55-pulgadas-139-cm-55qned85bsg-4k-uhd-qned-mini-led-smart-tv-webos-con-ia?w=310",
       "created_date": "2026-05-07",
@@ -3456,7 +3456,7 @@
       "reviews": 5,
       "rating": 4.6,
       "heat_score": 226379410000.0,
-      "updated": "2026-12-29T15:28:20.799078463",
+      "updated": "2026-12-29T16:41:47.951644717",
       "refurbished": false
     },
     "7705191047676": {
@@ -3496,7 +3496,7 @@
       "price": 2699900.0,
       "list_price": 5499900.0,
       "in_stock": true,
-      "stock_level": 124,
+      "stock_level": 123,
       "url": "https://www.alkosto.com/tv-panasonic-55-pulgadas-138-cm-55w93-4k-uhd-qd-mini-led/p/8887549922718",
       "image": "https://cdn.dam.alkosto.com/products/8887549922718/8887549922718-001.webp/tv-panasonic-55-pulgadas-138-cm-55w93-4k-uhd-qd-mini-led-smart-tv-google-con-ia?w=310",
       "created_date": "2026-11-20",
@@ -3504,7 +3504,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 204194120000.0,
-      "updated": "2026-12-29T14:55:34.609827338",
+      "updated": "2026-12-29T16:41:47.951772508",
       "refurbished": false
     },
     "8806099025083": {
@@ -3576,7 +3576,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 199991600000.0,
-      "updated": "2026-12-29T15:17:39.660230614",
+      "updated": "2026-12-29T17:13:39.409548140",
       "refurbished": false
     },
     "7705946480857": {
@@ -3616,7 +3616,7 @@
       "price": 2599900.0,
       "list_price": 5999900.0,
       "in_stock": true,
-      "stock_level": 22,
+      "stock_level": 21,
       "url": "https://www.alkosto.com/tv-tcl-75-pulgadas-1905-cm-75v6c-4k-uhd-led-smart-tv/p/6921732899400",
       "image": "https://cdn.dam.alkosto.com/products/6921732899400/6921732899400-001.webp/tv-tcl-75-pulgadas-1905-cm-75v6c-4k-uhd-led-smart-tv-google?w=310",
       "created_date": "2025-04-03",
@@ -3624,7 +3624,7 @@
       "reviews": 53,
       "rating": 4.8868,
       "heat_score": 195000300000.0,
-      "updated": "2026-12-29T10:29:07.905804178",
+      "updated": "2026-12-29T15:38:24.760765255",
       "refurbished": false
     },
     "8887549922787": {
@@ -3664,7 +3664,7 @@
       "price": 799900.0,
       "list_price": 809900.0,
       "in_stock": true,
-      "stock_level": 1902,
+      "stock_level": 1898,
       "url": "https://www.alkosto.com/tv-challenger-43-pulgadas-109-cm-43kr14-t2-fhd-led-smart/p/7705191048581",
       "image": "https://cdn.dam.alkosto.com/products/7705191048581/7705191048581-001.webp/tv-challenger-43-pulgadas-109-cm-43kr14-t2-fhd-led-smart-tv-roku?w=310",
       "created_date": "2026-12-08",
@@ -3672,7 +3672,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 181489920000.0,
-      "updated": "2026-12-29T15:17:39.660254869",
+      "updated": "2026-12-29T16:41:47.951774722",
       "refurbished": false
     },
     "8806096706657": {
@@ -3720,7 +3720,7 @@
       "reviews": 2,
       "rating": 5.0,
       "heat_score": 156237610000.0,
-      "updated": "2026-12-29T15:28:20.799093030",
+      "updated": "2026-12-29T17:13:39.409471186",
       "refurbished": false
     },
     "8887549922749": {
@@ -3768,7 +3768,7 @@
       "reviews": 138,
       "rating": 4.8551,
       "heat_score": 150745050000.0,
-      "updated": "2026-12-29T15:17:39.659931465",
+      "updated": "2026-12-29T15:38:24.760894686",
       "refurbished": false
     },
     "8887549922855": {
@@ -3960,7 +3960,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 110083190000.0,
-      "updated": "2026-12-29T15:28:20.799084844",
+      "updated": "2026-12-29T17:13:39.409464073",
       "refurbished": false
     },
     "8806099320355": {
@@ -3984,7 +3984,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 109242860000.0,
-      "updated": "2026-12-29T15:28:20.799087810",
+      "updated": "2026-12-29T17:13:39.409467329",
       "refurbished": false
     },
     "8806096672983": {
@@ -4024,7 +4024,7 @@
       "price": 2799900.0,
       "list_price": 5999900.0,
       "in_stock": true,
-      "stock_level": 164,
+      "stock_level": 163,
       "url": "https://www.alkosto.com/tv-tcl-55-pulgadas-139-cm-55a400pro-4k-uhd-qd-mini-led-nxt/p/6937574832598",
       "image": "https://cdn.dam.alkosto.com/products/6937574832598/6937574832598-001.webp/tv-tcl-55-pulgadas-139-cm-55a400pro-4k-uhd-qd-mini-led-nxt-vision-tv-smart-tv-google?w=310",
       "created_date": "2026-03-26",
@@ -4032,7 +4032,7 @@
       "reviews": 15,
       "rating": 4.8,
       "heat_score": 100836970000.0,
-      "updated": "",
+      "updated": "2026-12-29T15:38:24.760978393",
       "refurbished": false
     },
     "8806099320348": {
@@ -4056,7 +4056,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 84032770000.0,
-      "updated": "2026-12-29T15:28:20.799086888",
+      "updated": "2026-12-29T17:13:39.409466658",
       "refurbished": false
     },
     "7705191047690": {
@@ -4176,7 +4176,7 @@
       "reviews": 5,
       "rating": 4.8,
       "heat_score": 42015970000.0,
-      "updated": "2026-12-29T15:28:20.799068985",
+      "updated": "2026-12-29T17:13:39.409447702",
       "refurbished": false
     },
     "7705191047683": {
@@ -4344,7 +4344,7 @@
       "reviews": 37,
       "rating": 4.7568,
       "heat_score": -23107560000.0,
-      "updated": "2026-12-29T14:18:30.704459905",
+      "updated": "2026-12-29T16:03:41.729793866",
       "refurbished": false
     },
     "8887549922732": {
@@ -4416,7 +4416,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": null,
-      "updated": "2026-12-29T15:28:20.799088782",
+      "updated": "2026-12-29T17:13:39.409468130",
       "refurbished": false
     },
     "8806096729106": {
@@ -4464,7 +4464,7 @@
       "reviews": 1,
       "rating": 5.0,
       "heat_score": null,
-      "updated": "2026-12-29T15:28:20.799055640",
+      "updated": "2026-12-29T16:01:19.130892396",
       "refurbished": false
     },
     "8806096700587": {
@@ -4480,7 +4480,7 @@
       "price": 7499900.0,
       "list_price": 12999900.0,
       "in_stock": true,
-      "stock_level": 2,
+      "stock_level": 1,
       "url": "https://www.alkosto.com/tv-lg-65-pulgadas-165-cm-oled65c6psa-4k-uhd-oled-smart-tv/p/8806096700587",
       "image": "https://cdn.dam.alkosto.com/products/8806096700587/8806096700587-001.webp/tv-lg-65-pulgadas-165-cm-oled65c6psa-4k-uhd-oled-smart-tv-con-ia?w=310",
       "created_date": "2026-04-16",
@@ -4488,7 +4488,7 @@
       "reviews": 6,
       "rating": 5.0,
       "heat_score": null,
-      "updated": "2026-12-29T15:06:11.522902576",
+      "updated": "2026-12-29T16:41:47.951611705",
       "refurbished": false
     },
     "8806096653982": {
@@ -4609,30 +4609,6 @@
       "rating": 4.8442,
       "heat_score": null,
       "updated": "2026-12-29T14:18:30.704391376",
-      "refurbished": false
-    },
-    "6937574879531": {
-      "sku": "6937574879531",
-      "name": "TV TCL 65\" Pulgadas 165 cm 65T6C 4K-UHD QLED Smart TV Google",
-      "brand": "TCL",
-      "size_in": 65,
-      "tech": "QLED",
-      "resolution": "4K-UHD",
-      "hz": 120,
-      "tier": "Media",
-      "os": "Google TV",
-      "price": 1999900.0,
-      "list_price": 4999900.0,
-      "in_stock": true,
-      "stock_level": 1,
-      "url": "https://www.alkosto.com/tv-tcl-65-pulgadas-165-cm-65t6c-4k-uhd-qled-smart-tv/p/6937574879531",
-      "image": "https://cdn.dam.alkosto.com/products/6937574879531/6937574879531-001.webp/tv-tcl-65-pulgadas-165-cm-65t6c-4k-uhd-qled-smart-tv-google?w=310",
-      "created_date": "2026-04-08",
-      "created_ts": 1775705488,
-      "reviews": 238,
-      "rating": 4.916,
-      "heat_score": null,
-      "updated": "2026-12-29T14:18:30.704679185",
       "refurbished": false
     },
     "6937574831331": {
@@ -4776,7 +4752,7 @@
       "reviews": 0,
       "rating": 0.0,
       "heat_score": 27226720000.0,
-      "updated": "",
+      "updated": "2026-12-29T16:01:19.131123076",
       "refurbished": true
     },
     "96937574837531": {
