@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "captured_at": "2026-12-29T02:52:17.237157",
+  "captured_at": "2026-12-29T20:32:55.950336",
   "count": 9,
   "ad_brands": [
     "CHALLENGER",
@@ -13,11 +13,11 @@
   ],
   "ads": [
     {
-      "ad_id": "1130492768",
-      "creative": "Compra TV LG 58\" 58NU850BPSD NANO 4K LED +",
-      "brand": "LG",
+      "ad_id": "1130492769",
+      "creative": "Compra TV TCL 65\" 4K QLED",
+      "brand": "TCL",
       "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/4d7c4f32f6dc4f8bb5ef5cab5cd897d5.webp"
+      "image": "https://s.zkcdn.net/Advertisers/689fc50033d9483d9ccc5f8f08d9fedb.webp"
     },
     {
       "ad_id": "1130492770",
@@ -27,11 +27,11 @@
       "image": "https://s.zkcdn.net/Advertisers/96433734d8334ed7808f6ee9961d5f0b.webp"
     },
     {
-      "ad_id": "1130492769",
-      "creative": "Compra TV TCL 65\" 4K QLED",
-      "brand": "TCL",
+      "ad_id": "1130492768",
+      "creative": "Compra TV LG 58\" 58NU850BPSD NANO 4K LED +",
+      "brand": "LG",
       "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/689fc50033d9483d9ccc5f8f08d9fedb.webp"
+      "image": "https://s.zkcdn.net/Advertisers/4d7c4f32f6dc4f8bb5ef5cab5cd897d5.webp"
     },
     {
       "ad_id": "1130492775",
@@ -69,11 +69,11 @@
       "image": "https://s.zkcdn.net/Advertisers/13035b0d40e540bdbf0e9bc600f3edf0.webp"
     },
     {
-      "ad_id": "1104168467",
-      "creative": "Env&iacute;o Gratis Por todas tus compras en Colombia a m&aacute;s de 900 municipios",
+      "ad_id": "1104168415",
+      "creative": "Compra f&aacute;cil desde cualquier lugar y recoge en tienda, fecha y hora que desees",
       "brand": "",
       "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/e8fe440ae1f840f1bae99c1232ac5d05.gif"
+      "image": "https://s.zkcdn.net/Advertisers/35718eba019a46efa3d783d98b95e464.gif"
     }
   ]
 }
