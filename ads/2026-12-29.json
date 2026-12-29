@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "captured_at": "2026-12-29T00:43:52.674332",
+  "captured_at": "2026-12-29T02:52:17.237157",
   "count": 9,
   "ad_brands": [
     "CHALLENGER",
@@ -48,18 +48,18 @@
       "image": "https://s.zkcdn.net/Advertisers/fe5d718512134025aaa498d231682eaf.webp"
     },
     {
-      "ad_id": "1130492772",
-      "creative": "Compra TV CHALLENGER 32\" HD LED",
-      "brand": "CHALLENGER",
-      "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/21f20cab286c4866b1c9f7ef5eaae7de.webp"
-    },
-    {
       "ad_id": "1130492774",
       "creative": "Compra TV HYUNDAI 50\" FHD QLED",
       "brand": "HYUNDAI",
       "landing": "",
       "image": "https://s.zkcdn.net/Advertisers/4b5263c33c664057902dcb9ee8807f51.webp"
+    },
+    {
+      "ad_id": "1130492772",
+      "creative": "Compra TV CHALLENGER 32\" HD LED",
+      "brand": "CHALLENGER",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/21f20cab286c4866b1c9f7ef5eaae7de.webp"
     },
     {
       "ad_id": "1128820992",
