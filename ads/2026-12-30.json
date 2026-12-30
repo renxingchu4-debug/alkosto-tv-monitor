@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "captured_at": "2026-12-30T19:59:12.052154",
+  "captured_at": "2026-12-30T23:34:44.570706",
   "count": 9,
   "ad_brands": [
     "CHALLENGER",
@@ -13,11 +13,11 @@
   ],
   "ads": [
     {
-      "ad_id": "1130492770",
-      "creative": "Compra TV KALLEY 60\" 4K QLED",
-      "brand": "KALLEY",
+      "ad_id": "1130492769",
+      "creative": "Compra TV TCL 65\" 4K QLED",
+      "brand": "TCL",
       "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/96433734d8334ed7808f6ee9961d5f0b.webp"
+      "image": "https://s.zkcdn.net/Advertisers/a12e350db4f9446bb4f9f050e95c4c8b.webp"
     },
     {
       "ad_id": "1130492768",
@@ -27,11 +27,11 @@
       "image": "https://s.zkcdn.net/Advertisers/4d7c4f32f6dc4f8bb5ef5cab5cd897d5.webp"
     },
     {
-      "ad_id": "1130492769",
-      "creative": "Compra TV TCL 65\" 4K QLED",
-      "brand": "TCL",
+      "ad_id": "1130492770",
+      "creative": "Compra TV KALLEY 60\" 4K QLED",
+      "brand": "KALLEY",
       "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/a12e350db4f9446bb4f9f050e95c4c8b.webp"
+      "image": "https://s.zkcdn.net/Advertisers/96433734d8334ed7808f6ee9961d5f0b.webp"
     },
     {
       "ad_id": "1130492775",
@@ -48,18 +48,18 @@
       "image": "https://s.zkcdn.net/Advertisers/fe5d718512134025aaa498d231682eaf.webp"
     },
     {
-      "ad_id": "1130492774",
-      "creative": "Compra TV HYUNDAI 50\" FHD QLED",
-      "brand": "HYUNDAI",
-      "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/4b5263c33c664057902dcb9ee8807f51.webp"
-    },
-    {
       "ad_id": "1130492772",
       "creative": "Compra TV CHALLENGER 32\" HD LED",
       "brand": "CHALLENGER",
       "landing": "",
       "image": "https://s.zkcdn.net/Advertisers/21f20cab286c4866b1c9f7ef5eaae7de.webp"
+    },
+    {
+      "ad_id": "1130492774",
+      "creative": "Compra TV HYUNDAI 50\" FHD QLED",
+      "brand": "HYUNDAI",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/4b5263c33c664057902dcb9ee8807f51.webp"
     },
     {
       "ad_id": "1128820992",
