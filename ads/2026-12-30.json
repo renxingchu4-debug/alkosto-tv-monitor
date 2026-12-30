@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "captured_at": "2026-12-30T01:16:59.552930",
+  "captured_at": "2026-12-30T13:18:48.010459",
   "count": 9,
   "ad_brands": [
     "CHALLENGER",
@@ -12,6 +12,13 @@
     "TCL"
   ],
   "ads": [
+    {
+      "ad_id": "1130492768",
+      "creative": "Compra TV LG 58\" 58NU850BPSD NANO 4K LED +",
+      "brand": "LG",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/4d7c4f32f6dc4f8bb5ef5cab5cd897d5.webp"
+    },
     {
       "ad_id": "1130492770",
       "creative": "Compra TV KALLEY 60\" 4K QLED",
@@ -25,13 +32,6 @@
       "brand": "TCL",
       "landing": "",
       "image": "https://s.zkcdn.net/Advertisers/689fc50033d9483d9ccc5f8f08d9fedb.webp"
-    },
-    {
-      "ad_id": "1130492768",
-      "creative": "Compra TV LG 58\" 58NU850BPSD NANO 4K LED +",
-      "brand": "LG",
-      "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/4d7c4f32f6dc4f8bb5ef5cab5cd897d5.webp"
     },
     {
       "ad_id": "1130492775",
@@ -48,18 +48,18 @@
       "image": "https://s.zkcdn.net/Advertisers/fe5d718512134025aaa498d231682eaf.webp"
     },
     {
-      "ad_id": "1130492772",
-      "creative": "Compra TV CHALLENGER 32\" HD LED",
-      "brand": "CHALLENGER",
-      "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/21f20cab286c4866b1c9f7ef5eaae7de.webp"
-    },
-    {
       "ad_id": "1130492774",
       "creative": "Compra TV HYUNDAI 50\" FHD QLED",
       "brand": "HYUNDAI",
       "landing": "",
       "image": "https://s.zkcdn.net/Advertisers/4b5263c33c664057902dcb9ee8807f51.webp"
+    },
+    {
+      "ad_id": "1130492772",
+      "creative": "Compra TV CHALLENGER 32\" HD LED",
+      "brand": "CHALLENGER",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/21f20cab286c4866b1c9f7ef5eaae7de.webp"
     },
     {
       "ad_id": "1128820992",
