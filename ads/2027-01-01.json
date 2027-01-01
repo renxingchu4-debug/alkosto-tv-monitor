@@ -1,0 +1,79 @@
+{
+  "date": "2027-01-01",
+  "captured_at": "2027-01-01T01:19:38.575222",
+  "count": 9,
+  "ad_brands": [
+    "CHALLENGER",
+    "HYUNDAI",
+    "KALLEY",
+    "LG",
+    "PANASONIC",
+    "SAMSUNG",
+    "TCL"
+  ],
+  "ads": [
+    {
+      "ad_id": "1130492770",
+      "creative": "Compra TV KALLEY 60\" 4K QLED",
+      "brand": "KALLEY",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/96433734d8334ed7808f6ee9961d5f0b.webp"
+    },
+    {
+      "ad_id": "1130492769",
+      "creative": "Compra TV TCL 65\" 4K QLED",
+      "brand": "TCL",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/a12e350db4f9446bb4f9f050e95c4c8b.webp"
+    },
+    {
+      "ad_id": "1130492768",
+      "creative": "Compra TV LG 58\" 58NU850BPSD NANO 4K LED +",
+      "brand": "LG",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/4d7c4f32f6dc4f8bb5ef5cab5cd897d5.webp"
+    },
+    {
+      "ad_id": "1130492775",
+      "creative": "Compra TV SAMSUNG 55\" 4K Mini LED",
+      "brand": "SAMSUNG",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/88bc9acc181b45cf8a86acbc41ad2470.webp"
+    },
+    {
+      "ad_id": "1128991368",
+      "creative": "Compra TV PANASONIC LANZAMIENTO",
+      "brand": "PANASONIC",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/fe5d718512134025aaa498d231682eaf.webp"
+    },
+    {
+      "ad_id": "1130492774",
+      "creative": "Compra TV HYUNDAI 50\" FHD QLED",
+      "brand": "HYUNDAI",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/4b5263c33c664057902dcb9ee8807f51.webp"
+    },
+    {
+      "ad_id": "1130492772",
+      "creative": "Compra TV CHALLENGER 32\" HD LED",
+      "brand": "CHALLENGER",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/21f20cab286c4866b1c9f7ef5eaae7de.webp"
+    },
+    {
+      "ad_id": "1128820992",
+      "creative": "Compra ENSUSMARCAS-LISTOS-ADDI",
+      "brand": "",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/13035b0d40e540bdbf0e9bc600f3edf0.webp"
+    },
+    {
+      "ad_id": "1104168467",
+      "creative": "Env&iacute;o Gratis Por todas tus compras en Colombia a m&aacute;s de 900 municipios",
+      "brand": "",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/e8fe440ae1f840f1bae99c1232ac5d05.gif"
+    }
+  ]
+}
