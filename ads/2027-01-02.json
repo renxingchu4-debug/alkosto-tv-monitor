@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
-  "captured_at": "2027-01-02T01:09:31.670559",
-  "count": 5,
+  "captured_at": "2027-01-02T18:48:41.385172",
+  "count": 6,
   "ad_brands": [
     "CHALLENGER",
     "HYUNDAI",
@@ -9,39 +9,46 @@
   ],
   "ads": [
     {
-      "ad_id": "1130492775",
-      "creative": "Compra TV SAMSUNG 55\" 4K Mini LED",
-      "brand": "SAMSUNG",
+      "ad_id": "1131171911",
+      "creative": "",
+      "brand": "",
       "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/88bc9acc181b45cf8a86acbc41ad2470.webp"
+      "image": ""
     },
     {
-      "ad_id": "1130492772",
+      "ad_id": "1131171996",
+      "creative": "",
+      "brand": "",
+      "landing": "",
+      "image": ""
+    },
+    {
+      "ad_id": "1131171909",
+      "creative": "",
+      "brand": "",
+      "landing": "",
+      "image": ""
+    },
+    {
+      "ad_id": "1131097627",
+      "creative": "Compra TV SAMSUNG 65\"4K-UHD LED",
+      "brand": "SAMSUNG",
+      "landing": "",
+      "image": "https://s.zkcdn.net/Advertisers/6b77b40dc6ab4e789fb205980c8a0457.webp"
+    },
+    {
+      "ad_id": "1131097624",
       "creative": "Compra TV CHALLENGER 32\" HD LED",
       "brand": "CHALLENGER",
       "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/21f20cab286c4866b1c9f7ef5eaae7de.webp"
+      "image": "https://s.zkcdn.net/Advertisers/74bb09a87b344c3cbea055e419997222.webp"
     },
     {
-      "ad_id": "1130492774",
-      "creative": "Compra TV HYUNDAI 50\" FHD QLED",
+      "ad_id": "1131097626",
+      "creative": "Compra TV HYUNDAI 60\" 4K-UHD QLED",
       "brand": "HYUNDAI",
       "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/4b5263c33c664057902dcb9ee8807f51.webp"
-    },
-    {
-      "ad_id": "1104168467",
-      "creative": "Env&iacute;o Gratis Por todas tus compras en Colombia a m&aacute;s de 900 municipios",
-      "brand": "",
-      "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/e8fe440ae1f840f1bae99c1232ac5d05.gif"
-    },
-    {
-      "ad_id": "1104168391",
-      "creative": "En Alkosto cada compra que realizas en tienda e internet, te permite participar en nuestro plan de fidelidad por un bono de la mitad de tu compra. Esta es nuestra forma de agradecer tu preferencia y lealtad.",
-      "brand": "",
-      "landing": "",
-      "image": "https://s.zkcdn.net/Advertisers/9b584b0baf214ba29d795495d7c58ac4.gif"
+      "image": "https://s.zkcdn.net/Advertisers/2e6d1f94d091465984d0f0c35ee2dcce.webp"
     }
   ]
 }
